@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLAS XI-1/7 &amp; IMO MSC.581(110): Analisis Regulasi dan Teknologi Deteksi Gas Ruang Tertutup Kapal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ground: '#F7F8F7',
+                        surface: '#ECEFEE',
+                        surfaceDeep: '#E1E5E3',
+                        ink: '#0D1514',
+                        slateMuted: '#424D4B',
+                        rescue: '#D94A1E',
+                        rescueHover: '#B83B14'
+                    },
+                    fontFamily: {
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        :root {
+            --bg-ground: #F7F8F7;
+            --bg-surface: #ECEFEE;
+            --text-ink: #0D1514;
+            --text-muted: #424D4B;
+            --accent-rescue: #D94A1E;
+        }
+
+        body {
+            background-color: var(--bg-ground);
+            color: var(--text-ink);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.03em;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .section-spacer {
+            padding-top: clamp(72px, 10vw, 136px);
+            padding-bottom: clamp(72px, 10vw, 136px);
+        }
+
+        /* Accessible High-Contrast Focus Ring */
+        *:focus-visible {
+            outline: 2px solid var(--accent-rescue);
+            outline-offset: 2px;
+        }
+
+        /* Custom Range Slider Styling (Flat Maritime Precision) */
+        input[type="range"].maritime-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #D0D6D4;
+            cursor: pointer;
+        }
+
+        input[type="range"].maritime-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            background: var(--accent-rescue);
+            cursor: pointer;
+            border: 2px solid #0D1514;
+        }
+
+        input[type="range"].maritime-slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            background: var(--accent-rescue);
+            cursor: pointer;
+            border: 2px solid #0D1514;
+            border-radius: 0;
+        }
+
+        /* Subtle entrance animation respecting reduced motion */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-reveal {
+            animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .delay-1 { animation-delay: 0.08s; }
+        .delay-2 { animation-delay: 0.16s; }
+        .delay-3 { animation-delay: 0.24s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-ground text-ink selection:bg-rescue selection:text-white">
+
+    <!-- Skip Link for Keyboard Accessibility -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-rescue focus:text-white focus:px-4 focus:py-2 focus:font-semibold" data-i18n="skipLink">
+        Langsung ke konten utama
+    <!-- Sticky Editorial Header with Responsive Bilingual Switcher (TAB ID | EN) -->
+    <header class="sticky top-0 z-40 bg-ground/95 border-b border-surfaceDeep">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-3 sm:py-0 sm:min-h-[80px] flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand / Research Identifier -->
+            <a href="#top" class="flex items-center gap-2.5 sm:gap-3 text-ink font-display font-extrabold text-sm sm:text-base lg:text-lg tracking-tight min-w-0 flex-1 sm:flex-initial">
+                <span class="w-3 h-3 sm:w-3.5 sm:h-3.5 bg-rescue inline-block shrink-0" aria-hidden="true"></span>
+                <span class="leading-snug break-words" data-i18n="brandTitle">Riset Hukum Maritim &amp; Keselamatan SOLAS</span>
+            </a>
+
+            <!-- Desktop Section Anchors -->
+            <nav aria-label="Navigasi Bagian" class="hidden xl:flex items-center gap-7 text-sm font-medium text-slateMuted">
+                <a href="#audit" class="hover:text-ink transition-colors" data-i18n="navAudit">Audit Dokumen</a>
+                <a href="#timeline" class="hover:text-ink transition-colors" data-i18n="navTimeline">Garis Waktu</a>
+                <a href="#cargo" class="hover:text-ink transition-colors" data-i18n="navCargo">Muatan &amp; Stratifikasi</a>
+                <a href="#sensors" class="hover:text-ink transition-colors" data-i18n="navSensors">Sensor NDIR</a>
+                <a href="#indonesia" class="hover:text-ink transition-colors" data-i18n="navIndonesia">Kesiapan Indonesia</a>
+                <a href="#simulator" class="hover:text-ink transition-colors" data-i18n="navSimulator">Strategi &amp; TCO</a>
+            </nav>
+
+            <!-- Accessible Segmented Bilingual Language Switcher (44x44px min touch target, zero clipping on mobile) -->
+            <div role="tablist" aria-label="Pilihan Bahasa / Language Switcher" class="inline-flex items-center bg-surface p-1 shrink-0 ml-auto sm:ml-0">
+                <button
+                    type="button"
+                    role="tab"
+                    id="lang-tab-id"
+                    aria-selected="true"
+                    tabindex="0"
+                    onclick="setLanguage('id')"
+                    onkeydown="handleLangKeydown(event, 'id')"
+                    class="min-w-[44px] min-h-[44px] px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-bold transition-colors bg-rescue text-white flex items-center justify-center">
+                    <span class="sm:hidden">ID</span>
+                    <span class="hidden sm:inline">Bahasa Indonesia (ID)</span>
+                </button>
+                <button
+                    type="button"
+                    role="tab"
+                    id="lang-tab-en"
+                    aria-selected="false"
+                    tabindex="-1"
+                    onclick="setLanguage('en')"
+                    onkeydown="handleLangKeydown(event, 'en')"
+                    class="min-w-[44px] min-h-[44px] px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-bold transition-colors text-slateMuted hover:text-ink flex items-center justify-center">
+                    <span class="sm:hidden">EN</span>
+                    <span class="hidden sm:inline">English (EN)</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <!-- HERO SECTION -->
+        <section id="top" class="pt-10 pb-16 sm:pt-16 sm:pb-24">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+                    <div class="lg:col-span-8 animate-reveal">
+                        <p class="text-sm sm:text-base font-semibold text-rescue mb-4" data-i18n="heroContext">
+                            SOLAS Bab XI-1 Regulasi 7 &bull; Resolusi IMO MSC.581(110) &bull; Penegakan Port State Control
+                        </p>
+                        <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-[64px] text-ink leading-[1.04] mb-6" data-i18n="heroTitle">
+                            Regulasi Detektor Gas Ruang Tertutup Kapal
+                        </h1>
+                        <p class="text-base sm:text-lg text-slateMuted max-w-3xl leading-relaxed" data-i18n="heroLead">
+                            Investigasi penegakan hukum maritim terhadap pergeseran standar empat gas wajib (1 Juli 2016) menuju mandat evaluasi Karbon Dioksida (CO₂) dalam Resolusi IMO MSC.581(110) (diadopsi 27 Juni 2025), serta mekanisme penegakan de facto melalui ISM Code, IMSBC Code, dan inspeksi Port State Control.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-4 bg-surface p-6 sm:p-8 animate-reveal delay-1">
+                        <h2 class="font-display font-bold text-lg text-ink mb-3" data-i18n="heroSummaryHeading">
+                            Intisari Penegakan Hukum
+                        </h2>
+                        <p class="text-sm text-slateMuted leading-relaxed mb-5" data-i18n="heroSummaryBody">
+                            Meskipun MSC.581(110) berstatus resolusi pedoman teknis, kegagalan memutakhirkan sistem deteksi CO₂ untuk muatan organik memicu temuan defisiensi mayor ISM Code dan penahanan kapal oleh otoritas pelabuhan.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="#audit" class="bg-ink text-white hover:bg-rescue px-4 py-2.5 text-sm font-semibold transition-colors" data-i18n="heroCtaAudit">
+                                Lihat Verifikasi Dokumen
+                            </a>
+                            <a href="#simulator" class="bg-ground text-ink hover:bg-surfaceDeep px-4 py-2.5 text-sm font-semibold transition-colors" data-i18n="heroCtaSim">
+                                Kalkulator TCO 5-Tahun
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quantitative Key Metrics Strip -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-12 sm:mt-16 animate-reveal delay-2 tabular-nums">
+                    <div class="bg-surface p-6 sm:p-7">
+                        <div class="font-display font-extrabold text-3xl sm:text-4xl text-ink mb-2" data-i18n="stat1Val">4 &rarr; 5 Gas</div>
+                        <div class="font-semibold text-sm text-ink mb-1" data-i18n="stat1Label">Perluasan Parameter Sensor</div>
+                        <p class="text-xs sm:text-sm text-slateMuted leading-relaxed" data-i18n="stat1Desc">
+                            O₂, LEL, H₂S, dan CO (wajib SOLAS XI-1/7) diperluas dengan deteksi optik CO₂ untuk ruang berisiko penipisan oksigen.
+                        </p>
+                    </div>
+
+                    <div class="bg-surface p-6 sm:p-7">
+                        <div class="font-display font-extrabold text-3xl sm:text-4xl text-rescue mb-2">20,9% Vol</div>
+                        <div class="font-semibold text-sm text-ink mb-1" data-i18n="stat2Label">Ambang Masuk Oksigen Presisi</div>
+                        <p class="text-xs sm:text-sm text-slateMuted leading-relaxed" data-i18n="stat2Desc">
+                            MSC.581(110) Paragraf 7.4 menetapkan pembacaan stabil O₂ sebesar 20,9% volume sebelum personel diizinkan masuk.
+                        </p>
+                    </div>
+
+                    <div class="bg-surface p-6 sm:p-7">
+                        <div class="font-display font-extrabold text-3xl sm:text-4xl text-ink mb-2">&lt;0,5% Vol</div>
+                        <div class="font-semibold text-sm text-ink mb-1" data-i18n="stat3Label">Batas Maksimum CO₂ (5.000 ppm)</div>
+                        <p class="text-xs sm:text-sm text-slateMuted leading-relaxed" data-i18n="stat3Desc">
+                            Batas aman paparan Karbon Dioksida sebelum masuk, disertai ambang gas mudah terbakar &lt;1% LFL dan toksik &lt;50% OEL.
+                        </p>
+                    </div>
+
+                    <div class="bg-surface p-6 sm:p-7">
+                        <div class="font-display font-extrabold text-3xl sm:text-4xl text-ink mb-2" data-i18n="stat4Val">2 + 2 Set</div>
+                        <div class="font-semibold text-sm text-ink mb-1" data-i18n="stat4Label">Alokasi Perangkat Kapal</div>
+                        <p class="text-xs sm:text-sm text-slateMuted leading-relaxed" data-i18n="stat4Desc">
+                            Rekomendasi minimum 2 set untuk semua kapal, ditambah 2 set tambahan bagi kapal pengangkut muatan penghasil uap berbahaya.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: VERIFIKASI & KOREKSI DOKUMEN RISET -->
+        <section id="audit" class="section-spacer bg-surface">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+                <div class="max-w-3xl mb-12 sm:mb-16">
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-ink leading-[1.06] mb-4" data-i18n="auditHeading">
+                        Verifikasi &amp; Koreksi Dokumen Riset
+                    </h2>
+                    <p class="text-base sm:text-lg text-slateMuted leading-relaxed" data-i18n="auditSubheading">
+                        Evaluasi forensik terhadap ketepatan hukum dokumen riset yang diunggah. Meskipun dasar regulasi SOLAS XI-1/7 dan penolakan mitos tanggal universal 1 Januari 2026 sudah tepat, terdapat tiga celah penegakan hukum yang wajib dikoreksi.
+                    </p>
+                </div>
+
+                <!-- Validated Findings Block -->
+                <div class="bg-ground p-6 sm:p-10 mb-8">
+                    <h3 class="font-display font-bold text-xl sm:text-2xl text-ink mb-6" data-i18n="validHeading">
+                        Temuan Dokumen Riset yang Terverifikasi Benar
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                        <div>
+                            <h4 class="font-semibold text-base text-ink mb-2" data-i18n="valid1Title">
+                                Mandat Dasar 4 Gas SOLAS XI-1/7
+                            </h4>
+                            <p class="text-sm text-slateMuted leading-relaxed" data-i18n="valid1Body">
+                                Tepat. Berlaku sejak 1 Juli 2016 melalui Resolusi MSC.380(94), mewajibkan kapal konvensi membawa instrumen pengujian atmosfer portabel untuk O₂, gas/uap mudah terbakar, H₂S, dan CO beserta sarana kalibrasi yang sesuai.
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-base text-ink mb-2" data-i18n="valid2Title">
+                                Bantahan Tanggal Universal 1 Januari 2026
+                            </h4>
+                            <p class="text-sm text-slateMuted leading-relaxed" data-i18n="valid2Body">
+                                Tepat. Tidak ada amendemen teks traktat SOLAS yang memaksa seluruh kapal dunia mengganti unit ke detektor 5-gas tepat pada 1 Januari 2026. Adopsi MSC.581(110) pada 27 Juni 2025 adalah resolusi pedoman teknis.
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-base text-ink mb-2" data-i18n="valid3Title">
+                                Standar Kinerja ISO 19891-1:2017
+                            </h4>
+                            <p class="text-sm text-slateMuted leading-relaxed" data-i18n="valid3Body">
+                                Tepat. Acuan ISO 19891-1:2017 secara spesifik mengatur persyaratan teknis instrumen detektor gas portabel untuk pengujian ruang tertutup di kapal, termasuk kompensasi jeda selang sampling dan proteksi lingkungan laut.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 Critical Legal & Technical Corrections -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+                    <!-- Correction 1 -->
+                    <article class="bg-ground p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-block bg-rescue text-white text-xs font-bold px-2.5 py-1 mb-4" data-i18n="corrTag">
+                                Koreksi Hukum Kritis
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-ink mb-3" data-i18n="corr1Title">
+                                Jembatan Penegakan De Facto melalui ISM Code
+                            </h3>
+                            <p class="text-sm text-slateMuted leading-relaxed mb-4" data-i18n="corr1Claim">
+                                <strong class="text-ink">Kekurangan Dokumen:</strong> Menyimpulkan MSC.581(110) "hanya rekomendasi" sehingga tidak mengikat tanpa aturan nasional baru.
+                            </p>
+                            <p class="text-sm text-slateMuted leading-relaxed" data-i18n="corr1Fix">
+                                <strong class="text-ink">Koreksi Hukum:</strong> Berdasarkan <em>ISM Code Klausul 1.2.3 &amp; 10.1</em>, Safety Management System (SMS) perusahaan wajib mengadopsi pedoman keselamatan terbaru IMO. Inspektur Port State Control (PSC) menahan kapal melalui kode defisiensi ISM (15150) jika prosedur ruang tertutup kapal gagal mengakomodasi evaluasi CO₂ dan jumlah set MSC.581(110).
+                            </p>
+                        </div>
+                        <p class="text-xs font-semibold text-ink mt-6 pt-4 bg-surface px-3 py-2" data-i18n="corr1Source">
+                            Sumber: ISM Code Part A Sec. 1.2.3 &amp; Tokyo MOU CIC Guidelines
+                        </p>
+                    </article>
+
+                    <!-- Correction 2 -->
+                    <article class="bg-ground p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-block bg-rescue text-white text-xs font-bold px-2.5 py-1 mb-4" data-i18n="corrTag">
+                                Koreksi Hukum Kritis
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-ink mb-3" data-i18n="corr2Title">
+                                Mandat Mengikat CO₂ dalam IMSBC Code
+                            </h3>
+                            <p class="text-sm text-slateMuted leading-relaxed mb-4" data-i18n="corr2Claim">
+                                <strong class="text-ink">Kekurangan Dokumen:</strong> Memposisikan sensor CO₂ semata-mata sebagai opsi tambahan sukarela di luar SOLAS.
+                            </p>
+                            <p class="text-sm text-slateMuted leading-relaxed" data-i18n="corr2Fix">
+                                <strong class="text-ink">Koreksi Hukum:</strong> Di bawah <em>SOLAS Bab VI Regulasi 1-2</em>, <strong>IMSBC Code</strong> bersifat wajib secara hukum internasional. Untuk muatan curah padat organik dan penguras oksigen (batu bara, pelet kayu, bungkil biji), jadwal individu IMSBC Code mewajibkan pengukuran atmosfer spesifik termasuk konsentrasi CO₂ sebelum akses palka.
+                            </p>
+                        </div>
+                        <p class="text-xs font-semibold text-ink mt-6 pt-4 bg-surface px-3 py-2" data-i18n="corr2Source">
+                            Sumber: SOLAS VI/1-2 &amp; IMSBC Code (Res. MSC.268(85) amandemen terkini)
+                        </p>
+                    </article>
+
+                    <!-- Correction 3 -->
+                    <article class="bg-ground p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-block bg-rescue text-white text-xs font-bold px-2.5 py-1 mb-4" data-i18n="corrTag">
+                                Koreksi Hukum Kritis
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-ink mb-3" data-i18n="corr3Title">
+                                Pemisahan Hukum Bump Test vs. Kalibrasi Formal
+                            </h3>
+                            <p class="text-sm text-slateMuted leading-relaxed mb-4" data-i18n="corr3Claim">
+                                <strong class="text-ink">Kekurangan Dokumen:</strong> Menggabungkan kalibrasi dan bump test dalam satu daftar periksa umum tanpa pembedaan status audit.
+                            </p>
+                            <p class="text-sm text-slateMuted leading-relaxed" data-i18n="corr3Fix">
+                                <strong class="text-ink">Koreksi Hukum:</strong> <em>IMO MSC.1/Circ.1561</em> menetapkan Interpretasi Terpadu bahwa uji fungsi harian (<em>bump test</em>) sebelum masuk ruang tertutup <strong>tidak menggantikan</strong> kalibrasi berkala bersertifikat sesuai panduan pabrikan. Kedua catatan ini diaudit secara terpisah oleh PSC.
+                            </p>
+                        </div>
+                        <p class="text-xs font-semibold text-ink mt-6 pt-4 bg-surface px-3 py-2" data-i18n="corr3Source">
+                            Sumber: IMO Circular MSC.1/Circ.1561 (28 November 2016)
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: EVOLUSI REGULASI & GARIS WAKTU HUKUM (1. Sebelumnya Bagaimana? & 4. Timeline Implementasinya) -->
+        <section id="timeline" class="section-spacer bg-ground">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
+                    <div class="lg:col-span-8">
+                        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-ink leading-[1.06] mb-4" data-i18n="timelineHeading">
+                            Sebelumnya Bagaimana &amp; Garis Waktu Implementasi
+                        </h2>
+                        <p class="text-base sm:text-lg text-slateMuted leading-relaxed" data-i18n="timelineSubheading">
+                            Telusuri transisi regulasi maritim internasional dari era pedoman sukarela tanpa instrumen standar hingga rezim kepatuhan atmosfer terpadu 2025–2026. Pilih tahapan tanggal di bawah untuk melihat rincian hukum.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-4 bg-surface p-5">
+                        <div class="text-xs font-bold text-rescue mb-1" data-i18n="prevEraBadge">Kondisi Historis (Pra-2016)</div>
+                        <p class="text-sm text-slateMuted leading-relaxed" data-i18n="prevEraText">
+                            Sebelum 1 Juli 2016, SOLAS tidak mewajibkan detektor multi-gas portabel. Kapal hanya mengandalkan Resolusi A.1050(27) yang tidak mengikat dan sering kali hanya mengukur kadar Oksigen tunggal, menyebabkan tingginya angka kematian berantai akibat gas H₂S dan CO₂ yang tak terdeteksi.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interactive Timeline Selector Buttons -->
+                <div role="tablist" aria-label="Garis Waktu Regulasi IMO" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mb-6 tabular-nums">
+                    <button type="button" role="tab" aria-selected="true" onclick="selectMilestone(0)" id="ms-btn-0" class="ms-btn bg-rescue text-white p-3.5 text-left font-bold text-xs sm:text-sm transition-colors">
+                        21 Nov 2014
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" onclick="selectMilestone(1)" id="ms-btn-1" class="ms-btn bg-surface text-ink hover:bg-surfaceDeep p-3.5 text-left font-bold text-xs sm:text-sm transition-colors">
+                        1 Jan 2015
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" onclick="selectMilestone(2)" id="ms-btn-2" class="ms-btn bg-surface text-ink hover:bg-surfaceDeep p-3.5 text-left font-bold text-xs sm:text-sm transition-colors">
+                        1 Jul 2016
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" onclick="selectMilestone(3)" id="ms-btn-3" class="ms-btn bg-surface text-ink hover:bg-surfaceDeep p-3.5 text-left font-bold text-xs sm:text-sm transition-colors">
+                        28 Nov 2016
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" onclick="selectMilestone(4)" id="ms-btn-4" class="ms-btn bg-surface text-ink hover:bg-surfaceDeep p-3.5 text-left font-bold text-xs sm:text-sm transition-colors">
+                        2017 &ndash; 2024
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" onclick="selectMilestone(5)" id="ms-btn-5" class="ms-btn bg-surface text-ink hover:bg-surfaceDeep p-3.5 text-left font-bold text-xs sm:text-sm transition-colors">
+                        27 Jun 2025
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" onclick="selectMilestone(6)" id="ms-btn-6" class="ms-btn bg-surface text-ink hover:bg-surfaceDeep p-3.5 text-left font-bold text-xs sm:text-sm transition-colors">
+                        2025 &ndash; 2026+
+                    </button>
+                </div>
+
+                <!-- Dynamic Milestone Detail Panel -->
+                <div id="milestone-detail-panel" aria-live="polite" class="bg-surface p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8">
+                        <div id="ms-date-label" class="text-sm font-bold text-rescue mb-2 tabular-nums">21 November 2014</div>
+                        <h3 id="ms-title" class="font-display font-extrabold text-2xl sm:text-3xl text-ink mb-4">
+                            Adopsi Resolusi IMO MSC.380(94)
+                        </h3>
+                        <p id="ms-desc" class="text-base text-slateMuted leading-relaxed">
+                            Komite Keselamatan Maritim (MSC) mengadopsi amendemen SOLAS Bab XI-1 Regulasi 7 guna menutup celah hukum dari MSC.350(92), yang sebelumnya mewajibkan latihan penyelamatan ruang tertutup namun belum mewajibkan ketersediaan alat uji atmosfer di atas kapal.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-4 bg-ground p-6 space-y-4">
+                        <div>
+                            <div class="text-xs font-semibold text-slateMuted mb-1" data-i18n="msInstrLabel">Instrumen Hukum</div>
+                            <div id="ms-instrument" class="font-bold text-sm text-ink">IMO Resolution MSC.380(94)</div>
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-slateMuted mb-1" data-i18n="msImpactLabel">Dampak Operasional</div>
+                            <div id="ms-impact" class="text-sm text-slateMuted">Menetapkan fondasi hukum internasional bagi wajib bawa detektor 4-gas portabel.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: MATRIKS BAHAYA MUATAN IMSBC CODE & STRATIFIKASI PALKA (2. Akan Kemana?) -->
+        <section id="cargo" class="section-spacer bg-surface">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+                <div class="max-w-3xl mb-12">
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-ink leading-[1.06] mb-4" data-i18n="cargoHeading">
+                        Arah Regulasi: Muatan IMSBC Code &amp; Stratifikasi Palka
+                    </h2>
+                    <p class="text-base sm:text-lg text-slateMuted leading-relaxed" data-i18n="cargoSubheading">
+                        Tingginya angka kematian akibat penipisan oksigen dan akumulasi CO₂ pada kapal curah mendorong lahirnya MSC.581(110). Evaluasi bahaya berdasarkan jenis muatan dan mekanisme pelapisan berat jenis gas di dalam ruang muat.
+                    </p>
+                </div>
+
+                <!-- Interactive Cargo Matrix Filter -->
+                <div class="mb-12">
+                    <div class="flex flex-wrap gap-2 mb-6" role="group" aria-label="Filter Jenis Muatan IMSBC">
+                        <button type="button" onclick="filterCargo('all')" id="cargo-btn-all" aria-pressed="true" class="cargo-filter-btn bg-ink text-white px-4 py-2.5 text-xs sm:text-sm font-bold transition-colors" data-i18n="cargoBtnAll">
+                            Semua Muatan Berisiko
+                        </button>
+                        <button type="button" onclick="filterCargo('coal')" id="cargo-btn-coal" aria-pressed="false" class="cargo-filter-btn bg-ground text-ink hover:bg-surfaceDeep px-4 py-2.5 text-xs sm:text-sm font-bold transition-colors" data-i18n="cargoBtnCoal">
+                            Batu Bara (Coal)
+                        </button>
+                        <button type="button" onclick="filterCargo('wood')" id="cargo-btn-wood" aria-pressed="false" class="cargo-filter-btn bg-ground text-ink hover:bg-surfaceDeep px-4 py-2.5 text-xs sm:text-sm font-bold transition-colors" data-i18n="cargoBtnWood">
+                            Pelet &amp; Serpihan Kayu
+                        </button>
+                        <button type="button" onclick="filterCargo('dri')" id="cargo-btn-dri" aria-pressed="false" class="cargo-filter-btn bg-ground text-ink hover:bg-surfaceDeep px-4 py-2.5 text-xs sm:text-sm font-bold transition-colors" data-i18n="cargoBtnDri">
+                            Besi Spons (DRI / HBI)
+                        </button>
+                        <button type="button" onclick="filterCargo('seed')" id="cargo-btn-seed" aria-pressed="false" class="cargo-filter-btn bg-ground text-ink hover:bg-surfaceDeep px-4 py-2.5 text-xs sm:text-sm font-bold transition-colors" data-i18n="cargoBtnSeed">
+                            Bungkil Biji (Seed Cake)
+                        </button>
+                    </div>
+
+                    <div id="cargo-cards-grid" aria-live="polite" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Rendered dynamically via JS for seamless bilingual updates -->
+                    </div>
+                </div>
+
+                <!-- Technical Flat SVG Blueprint: Cargo Hold Stratification & 3-Level Remote Sampling (MSC.1/Circ.1477) -->
+                <div class="bg-ground p-6 sm:p-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-5 space-y-4">
+                            <h3 class="font-display font-bold text-2xl text-ink" data-i18n="stratTitle">
+                                Stratifikasi Gas &amp; Pengambilan Sampel 3-Level
+                            </h3>
+                            <p class="text-sm text-slateMuted leading-relaxed" data-i18n="stratBody">
+                                Mengacu pada <strong>IMO MSC.1/Circ.1477</strong> dan <strong>MSC.581(110)</strong>, gas berbahaya terpisah berdasarkan berat jenis relatif terhadap udara (SG = 1,0). Pengujian satu titik di lubang akses atas gagal mendeteksi kantong CO₂ pekat di dasar palka.
+                            </p>
+                            <div class="space-y-3 pt-2 text-sm">
+                                <div class="bg-surface p-3.5">
+                                    <span class="font-bold text-ink" data-i18n="stratZ1Title">Zona Atas (SG &lt; 1,0):</span>
+                                    <span class="text-slateMuted" data-i18n="stratZ1Desc"> Metana (CH₄, SG 0,55) dan Hidrogen (H₂, SG 0,07) terakumulasi di bawah ambang palka.</span>
+                                </div>
+                                <div class="bg-surface p-3.5">
+                                    <span class="font-bold text-ink" data-i18n="stratZ2Title">Zona Tengah (SG &approx; 1,0):</span>
+                                    <span class="text-slateMuted" data-i18n="stratZ2Desc"> Karbon Monoksida (CO, SG 0,97) bercampur merata dan menggeser keseimbangan O₂ (20,9%).</span>
+                                </div>
+                                <div class="bg-surface p-3.5">
+                                    <span class="font-bold text-rescue" data-i18n="stratZ3Title">Zona Dasar (SG &gt; 1,0):</span>
+                                    <span class="text-slateMuted" data-i18n="stratZ3Desc"> Karbon Dioksida (CO₂, SG 1,52) dan Hidrogen Sulfida (H₂S, SG 1,19) mengendap di dasar tangki/palka.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7">
+                            <!-- Crisp Architectural SVG Diagram (No drop shadows, sharp maritime chart styling) -->
+                            <svg id="svg-stratification" viewBox="0 0 680 410" class="w-full h-auto bg-surface" role="img" aria-label="Diagram stratifikasi gas ruang palka kapal dan prosedur pengambilan sampel jarak jauh tiga tingkat">
+                                <!-- Main Deck & Hatch Coaming -->
+                                <rect x="40" y="68" width="600" height="14" fill="#0D1514" />
+                                <rect x="210" y="42" width="260" height="26" fill="#424D4B" />
+                                <text id="svg-deck-label" x="55" y="56" fill="#0D1514" font-family="Inter, sans-serif" font-size="12" font-weight="700">DEK UTAMA (ZONA AMAN OPERATOR)</text>
+
+                                <!-- External Sampling Pump Unit on Deck -->
+                                <rect x="115" y="18" width="76" height="36" fill="#D94A1E" />
+                                <text x="153" y="34" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10" font-weight="700">POMPA 45M</text>
+                                <text id="svg-ptw-label" x="153" y="47" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9">PTW MAX 8 JAM</text>
+
+                                <!-- Cargo Hold Cross-Section -->
+                                <polygon points="75,82 605,82 555,365 125,365" fill="#F7F8F7" stroke="#0D1514" stroke-width="2.5" />
+
+                                <!-- Top Gas Layer (Lighter than air) -->
+                                <polygon points="77,84 603,84 589,168 91,168" fill="#E1E5E3" />
+                                <text id="svg-top-title" x="340" y="114" text-anchor="middle" fill="#0D1514" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">LEVEL 1 — ZONA ATAS (GAS RINGAN)</text>
+                                <text id="svg-top-sub" x="340" y="135" text-anchor="middle" fill="#424D4B" font-family="Inter, sans-serif" font-size="11.5" font-weight="500">Metana (CH₄) &bull; Hidrogen (H₂) &bull; Risiko Ledakan LEL</text>
+
+                                <!-- Middle Gas Layer (Neutral density) -->
+                                <polygon points="91,170 589,170 573,262 107,262" fill="#ECEFEE" />
+                                <text id="svg-mid-title" x="340" y="206" text-anchor="middle" fill="#0D1514" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">LEVEL 2 — ZONA TENGAH (BERAT JENIS NETRAL)</text>
+                                <text id="svg-mid-sub" x="340" y="227" text-anchor="middle" fill="#424D4B" font-family="Inter, sans-serif" font-size="11.5" font-weight="500">Karbon Monoksida (CO) &bull; Verifikasi Oksigen 20,9% Vol</text>
+
+                                <!-- Bottom Gas Layer (Heavy sink) -->
+                                <polygon points="107,264 573,264 554,363 126,363" fill="#0D1514" />
+                                <text id="svg-bot-title" x="340" y="302" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">LEVEL 3 — ZONA DASAR (GAS BERAT MENGENDAP)</text>
+                                <text id="svg-bot-sub" x="340" y="324" text-anchor="middle" fill="#D94A1E" font-family="Inter, sans-serif" font-size="12" font-weight="700">Karbon Dioksida (CO₂ &lt;0,5%) &bull; Hidrogen Sulfida (H₂S)</text>
+
+                                <!-- Sampling Probe Line from Pump into All 3 Zones -->
+                                <polyline points="191,36 235,36 235,320" fill="none" stroke="#D94A1E" stroke-width="3" stroke-dasharray="6,4" />
+                                <circle cx="235" cy="122" r="5.5" fill="#D94A1E" />
+                                <circle cx="235" cy="214" r="5.5" fill="#D94A1E" />
+                                <circle cx="235" cy="320" r="6.5" fill="#D94A1E" stroke="#FFFFFF" stroke-width="1.5" />
+
+                                <!-- Bottom Annotation -->
+                                <text id="svg-footer-note" x="340" y="392" text-anchor="middle" fill="#424D4B" font-family="Inter, sans-serif" font-size="11" font-weight="600">
+                                    Wajib pengujian berurutan dari dek luar + pemantauan personal berkelanjutan selama personel di dalam
+                                </text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: ARSITEKTUR SENSOR: CATALYTIC BEAD VS NDIR (3. Bagaimana Pemenuhannya?) -->
+        <section id="sensors" class="section-spacer bg-ground">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+                <div class="max-w-3xl mb-12">
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-ink leading-[1.06] mb-4" data-i18n="sensorHeading">
+                        Pemenuhan Teknis: Arsitektur Sensor Catalytic Bead vs. NDIR
+                    </h2>
+                    <p class="text-base sm:text-lg text-slateMuted leading-relaxed" data-i18n="sensorSubheading">
+                        Mengapa pemilihan teknologi sensor menentukan hidup dan mati awak kapal di ruang palka inert atau minim oksigen, serta standar sertifikasi instrumen menurut ISO 19891-1:2017.
+                    </p>
+                </div>
+
+                <!-- Technical Sensor Comparison SVG + Side-by-side Analysis -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
+                    <div class="lg:col-span-7 bg-surface p-6 sm:p-8">
+                        <h3 class="font-display font-bold text-xl text-ink mb-4" data-i18n="sensorSvgTitle">
+                            Perbandingan Mekanisme Deteksi pada Atmosfer Minim Oksigen (&lt;10% O₂)
+                        </h3>
+                        <svg viewBox="0 0 640 310" class="w-full h-auto bg-ground" role="img" aria-label="Perbandingan sensor Catalytic Bead yang gagal tanpa oksigen dengan sensor optik inframerah NDIR">
+                            <!-- Left Column: Catalytic Bead -->
+                            <rect x="20" y="20" width="285" height="270" fill="#ECEFEE" />
+                            <text id="svg-pel-head" x="162" y="48" text-anchor="middle" fill="#0D1514" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">SENSOR CATALYTIC BEAD</text>
+                            <text id="svg-pel-sub" x="162" y="68" text-anchor="middle" fill="#424D4B" font-family="Inter, sans-serif" font-size="11">Prinsip Oksidasi Pembakaran Filamen</text>
+
+                            <!-- Chamber Box -->
+                            <rect x="45" y="88" width="235" height="90" fill="#F7F8F7" stroke="#424D4B" stroke-width="1.5" />
+                            <circle cx="120" cy="133" r="18" fill="#E1E5E3" stroke="#0D1514" stroke-width="1.5" />
+                            <text x="120" y="137" text-anchor="middle" fill="#0D1514" font-family="Inter, sans-serif" font-size="10" font-weight="700">COIL</text>
+                            <text id="svg-pel-req" x="212" y="126" text-anchor="middle" fill="#D94A1E" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">BUTUH &ge;10% O₂</text>
+                            <text id="svg-pel-no-co2" x="212" y="145" text-anchor="middle" fill="#424D4B" font-family="Inter, sans-serif" font-size="10">Tidak ukur CO₂</text>
+
+                            <!-- Failure Alert Block -->
+                            <rect x="45" y="194" width="235" height="76" fill="#0D1514" />
+                            <text id="svg-pel-fail1" x="162" y="220" text-anchor="middle" fill="#D94A1E" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">GAGAL DI RUANG INERT (0% O₂)</text>
+                            <text id="svg-pel-fail2" x="162" y="240" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10.5">Menampilkan "0% LEL" palsu saat gas</text>
+                            <text id="svg-pel-fail3" x="162" y="255" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10.5">ledak pekat &amp; rentan keracunan silikon/H₂S</text>
+
+                            <!-- Right Column: NDIR Dual IR -->
+                            <rect x="335" y="20" width="285" height="270" fill="#ECEFEE" />
+                            <text id="svg-ndir-head" x="477" y="48" text-anchor="middle" fill="#0D1514" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">SENSOR NDIR (OPTIK INFRAMERAH)</text>
+                            <text id="svg-ndir-sub" x="477" y="68" text-anchor="middle" fill="#424D4B" font-family="Inter, sans-serif" font-size="11">Hukum Penyerapan Spektrum Beer-Lambert</text>
+
+                            <!-- Optical Chamber Box -->
+                            <rect x="360" y="88" width="235" height="90" fill="#F7F8F7" stroke="#0D1514" stroke-width="1.5" />
+                            <rect x="374" y="116" width="26" height="34" fill="#0D1514" />
+                            <text x="387" y="137" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9" font-weight="700">IR</text>
+                            <line x1="400" y1="133" x2="554" y2="133" stroke="#D94A1E" stroke-width="3" stroke-dasharray="5,3" />
+                            <rect x="554" y="116" width="26" height="34" fill="#D94A1E" />
+                            <text x="567" y="137" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9" font-weight="700">DET</text>
+                            <text id="svg-ndir-spec" x="477" y="112" text-anchor="middle" fill="#0D1514" font-family="Inter, sans-serif" font-size="10" font-weight="700">4,26 &mu;m (CO₂) &amp; 3,3 &mu;m (CH₄)</text>
+                            <text id="svg-ndir-zero" x="477" y="162" text-anchor="middle" fill="#424D4B" font-family="Inter, sans-serif" font-size="10">Akurat pada 0% &ndash; 21% Oksigen</text>
+
+                            <!-- Advantage Block -->
+                            <rect x="360" y="194" width="235" height="76" fill="#D94A1E" />
+                            <text id="svg-ndir-ok1" x="477" y="220" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">DETEKSI PRESISI TANPA OKSIGEN</text>
+                            <text id="svg-ndir-ok2" x="477" y="240" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10.5">Mengukur LEL + CO₂ simultan, kebal</text>
+                            <text id="svg-ndir-ok3" x="477" y="255" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10.5">racun katalis, masa pakai &gt;5 tahun</text>
+                        </svg>
+                    </div>
+
+                    <!-- Technical Compliance Checklist (ISO 19891-1:2017 & PSC Audit) -->
+                    <div class="lg:col-span-5 bg-surface p-6 sm:p-8 space-y-5">
+                        <h3 class="font-display font-bold text-xl text-ink" data-i18n="isoChecklistTitle">
+                            Daftar Periksa Teknis ISO 19891-1:2017 &amp; Audit PSC
+                        </h3>
+                        <div class="space-y-4 text-sm">
+                            <div class="bg-ground p-4">
+                                <div class="font-bold text-ink mb-1" data-i18n="chk1Title">Sertifikasi Jenis (Type Approval) Marine</div>
+                                <p class="text-slateMuted leading-relaxed" data-i18n="chk1Desc">
+                                    Memiliki persetujuan MED (Wheelmark) atau badan klasifikasi IACS sesuai ISO 19891-1:2017, termasuk peringkat keselamatan intrinsik (ATEX/IECEx Zona 0/1) dan proteksi air/debu minimum IP65/IP67.
+                                </p>
+                            </div>
+                            <div class="bg-ground p-4">
+                                <div class="font-bold text-ink mb-1" data-i18n="chk2Title">Kompensasi Waktu Jeda Selang (T90 Lag)</div>
+                                <p class="text-slateMuted leading-relaxed" data-i18n="chk2Desc">
+                                    Prosedur SMS wajib memperhitungkan waktu tempuh udara melalui selang sampling (umumnya 1–2 detik per meter panjang selang) sebelum pembacaan dianggap stabil.
+                                </p>
+                            </div>
+                            <div class="bg-ground p-4">
+                                <div class="font-bold text-ink mb-1" data-i18n="chk3Title">Enclosed Space Register &amp; Izin Kerja (PTW)</div>
+                                <p class="text-slateMuted leading-relaxed" data-i18n="chk3Desc">
+                                    Daftar inventaris seluruh ruang tertutup di atas kapal harus diperbarui berkala, dan setiap izin masuk (Permit to Work) hanya berlaku maksimum 8 jam atau hingga ventilasi dihentikan.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: KESIAPAN & TANTANGAN IMPLEMENTASI DI INDONESIA + TRI-PILAR PERLINDUNGAN -->
+        <section id="indonesia" class="section-spacer bg-surface">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+                <div class="max-w-3xl mb-12">
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-ink leading-[1.06] mb-4" data-i18n="indoHeading">
+                        Kesiapan &amp; Tantangan Implementasi di Indonesia
+                    </h2>
+                    <p class="text-base sm:text-lg text-slateMuted leading-relaxed" data-i18n="indoSubheading">
+                        Evaluasi kesiapan yurisdiksi maritim Indonesia di bawah Direktorat Jenderal Perhubungan Laut (Ditjen Hubla), mencakup kesenjangan armada domestik, rantai pasok kalibrasi kepulauan, dan perlindungan tri-pilar operasional.
+                    </p>
+                </div>
+
+                <!-- Regulatory Framework & 3 Core Challenges -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
+                    <div class="lg:col-span-5 bg-ground p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-ink mb-4" data-i18n="indoRegTitle">
+                                Kerangka Hukum Nasional Ditjen Hubla
+                            </h3>
+                            <p class="text-sm text-slateMuted leading-relaxed mb-4" data-i18n="indoRegBody1">
+                                Indonesia telah meratifikasi konvensi SOLAS untuk kapal berbendera Indonesia pelayaran internasional dan menerbitkan <strong>Non-Convention Vessel Standard (NCVS)</strong> (KM 65 Tahun 2009 / PM 39 Tahun 2016 beserta petunjuk teknis Bab II &amp; V) bagi kapal domestik non-konvensi.
+                            </p>
+                            <p class="text-sm text-slateMuted leading-relaxed" data-i18n="indoRegBody2">
+                                Aturan nasional serta <em>SOP Penanganan Barang Berbahaya (KP-1011/DJPL)</em> mewajibkan prosedur izin masuk ruang tertutup dan alat deteksi gas beracun sebelum inspeksi tangki atau palka.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 bg-surface p-4 text-xs font-semibold text-ink" data-i18n="indoRegStatus">
+                            Status Kesiapan: Siap secara normatif untuk kapal internasional; memerlukan penguatan pengawasan &amp; logistik pada armada domestik.
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5">
+                        <div class="bg-ground p-6">
+                            <div class="font-display font-extrabold text-lg text-rescue mb-2" data-i18n="chal1Tag">Tantangan Armada</div>
+                            <h4 class="font-bold text-base text-ink mb-2" data-i18n="chal1Title">Kesenjangan Kapal Domestik vs. Samudra</h4>
+                            <p class="text-sm text-slateMuted leading-relaxed" data-i18n="chal1Body">
+                                Kapal niaga internasional patuh karena diaudit Tokyo MOU, sedangkan pelayaran rakyat dan kapal curah domestik kecil terkendala biaya peremajaan detektor 4-gas lama ke sensor NDIR 5-gas.
+                            </p>
+                        </div>
+
+                        <div class="bg-ground p-6">
+                            <div class="font-display font-extrabold text-lg text-rescue mb-2" data-i18n="chal2Tag">Tantangan Logistik</div>
+                            <h4 class="font-bold text-base text-ink mb-2" data-i18n="chal2Title">Distribusi Gas Kalibrasi Kepulauan</h4>
+                            <p class="text-sm text-slateMuted leading-relaxed" data-i18n="chal2Body">
+                                Tabung gas kalibrasi bertekanan (Dangerous Goods) sulit dikirim secara cepat ke pelabuhan perintis dan terminal khusus di luar hub utama seperti Tanjung Priok, Surabaya, dan Batam.
+                            </p>
+                        </div>
+
+                        <div class="bg-ground p-6">
+                            <div class="font-display font-extrabold text-lg text-rescue mb-2" data-i18n="chal3Tag">Tantangan Kognitif</div>
+                            <h4 class="font-bold text-base text-ink mb-2" data-i18n="chal3Title">Budaya Keselamatan &amp; Kesalahan Reset</h4>
+                            <p class="text-sm text-slateMuted leading-relaxed" data-i18n="chal3Body">
+                                Kecelakaan sering dipicu oleh kebiasaan melakukan penyetelan nol (fresh-air zeroing) di area terkontaminasi atau mengabaikan bump test harian karena dianggap menghambat bongkar muat.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tri-Pillar Protection Model -->
+                <div class="bg-ink text-white p-6 sm:p-10">
+                    <h3 class="font-display font-extrabold text-2xl sm:text-3xl mb-6" data-i18n="triTitle">
+                        Dampak Perlindungan Tri-Pilar dalam Penerapan Regulasi
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                        <div class="bg-white/5 p-6">
+                            <div class="text-rescue font-bold text-sm mb-2" data-i18n="tri1Tag">Pilar 1 &bull; Perlindungan Personel</div>
+                            <h4 class="font-display font-bold text-lg text-white mb-2" data-i18n="tri1Title">Mencegah Asfiksia Senyap &amp; Kematian Berantai</h4>
+                            <p class="text-sm text-gray-300 leading-relaxed" data-i18n="tri1Body">
+                                Karbon Dioksida tidak berbau dan melumpuhkan pernapasan dalam hitungan detik. Pemantauan personal berkelanjutan (continuous personal monitoring) memberikan alarm instan sebelum ambang mematikan tercapai, menghentikan naluri penyelamatan tanpa alat bantu napas.
+                            </p>
+                        </div>
+
+                        <div class="bg-white/5 p-6">
+                            <div class="text-rescue font-bold text-sm mb-2" data-i18n="tri2Tag">Pilar 2 &bull; Perlindungan Aset Perusahaan</div>
+                            <h4 class="font-display font-bold text-lg text-white mb-2" data-i18n="tri2Title">Mencegah Ledakan Palka &amp; Penahanan Kapal</h4>
+                            <p class="text-sm text-gray-300 leading-relaxed" data-i18n="tri2Body">
+                                Sensor NDIR mendeteksi akumulasi Metana dan Hidrogen di ruang muat inert secara akurat, mencegah ledakan struktural saat pembukaan palka serta menghindarkan kerugian detensi PSC yang mencapai rata-rata USD $35.000 per hari.
+                            </p>
+                        </div>
+
+                        <div class="bg-white/5 p-6">
+                            <div class="text-rescue font-bold text-sm mb-2" data-i18n="tri3Tag">Pilar 3 &bull; Perlindungan Lingkungan Laut</div>
+                            <h4 class="font-display font-bold text-lg text-white mb-2" data-i18n="tri3Title">Mitigasi Tumpahan Minyak &amp; Pencemaran Kargo</h4>
+                            <p class="text-sm text-gray-300 leading-relaxed" data-i18n="tri3Body">
+                                Mengeliminasi kebakaran ruang mesin, tangki bahan bakar, dan ledakan kargo curah berbahaya secara langsung mencegah kebocoran bunker oil dan tumpahan muatan beracun ke perairan sensitif Indonesia.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: SWEET SPOT STRATEGY, KALKULATOR TCO 5-TAHUN & SOLUSI DRÄGER -->
+        <section id="simulator" class="section-spacer bg-ground">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+                <div class="max-w-3xl mb-12">
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-ink leading-[1.06] mb-4" data-i18n="simHeading">
+                        Sweet Spot Strategy &amp; Kalkulator TCO 5-Tahun
+                    </h2>
+                    <p class="text-base sm:text-lg text-slateMuted leading-relaxed" data-i18n="simSubheading">
+                        Strategi pengadaan berimbang agar keselamatan kru dan kepatuhan audit PSC terjamin sepenuhnya tanpa membebani arus kas perusahaan pelayaran.
+                    </p>
+                </div>
+
+                <!-- 3 Pillars of Sweet Spot Strategy -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                    <div class="bg-surface p-6">
+                        <h3 class="font-display font-bold text-lg text-ink mb-2" data-i18n="sweet1Title">
+                            1. Pendekatan Bertahap (Phased Add-On)
+                        </h3>
+                        <p class="text-sm text-slateMuted leading-relaxed" data-i18n="sweet1Body">
+                            Pertahankan detektor 4-gas eksisting yang masih laik kalibrasi untuk ruang non-organik, dan lengkapi armada curah dengan unit deteksi CO₂ optik tambahan secara bertahap sesuai profil muatan kapal.
+                        </p>
+                    </div>
+                    <div class="bg-surface p-6">
+                        <h3 class="font-display font-bold text-lg text-ink mb-2" data-i18n="sweet2Title">
+                            2. Fokus Total Cost of Ownership (TCO)
+                        </h3>
+                        <p class="text-sm text-slateMuted leading-relaxed" data-i18n="sweet2Body">
+                            Hindari perangkap harga beli murah dengan sensor katalitik yang harus diganti setiap 12–18 bulan. Sensor NDIR memiliki masa pakai &gt;5 tahun tanpa penggantian suku cadang berkala.
+                        </p>
+                    </div>
+                    <div class="bg-surface p-6">
+                        <h3 class="font-display font-bold text-lg text-ink mb-2" data-i18n="sweet3Title">
+                            3. Otomatisasi Pengujian &amp; Log Audit PSC
+                        </h3>
+                        <p class="text-sm text-slateMuted leading-relaxed" data-i18n="sweet3Body">
+                            Pemborosan terbesar di kapal terjadi saat membuka katup tabung gas kalibrasi secara manual. Stasiun pengujian otomatis memangkas konsumsi gas hingga 70% sekaligus mencetak bukti audit PDF.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interactive 5-Year Fleet TCO & Compliance Simulator -->
+                <div class="bg-surface p-6 sm:p-10 mb-12 tabular-nums">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                        <!-- Left Controls -->
+                        <div class="lg:col-span-5 space-y-6 bg-ground p-6 sm:p-8">
+                            <h3 class="font-display font-bold text-xl text-ink" data-i18n="calcControlTitle">
+                                Parameter Simulasi Armada
+                            </h3>
+
+                            <!-- Vessel Count Slider -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label for="vessel-slider" class="text-sm font-semibold text-ink" data-i18n="calcVesselLabel">
+                                        Jumlah Kapal dalam Armada
+                                    </label>
+                                    <span id="vessel-count-display" class="font-display font-extrabold text-xl text-rescue">8 Kapal</span>
+                                </div>
+                                <input type="range" id="vessel-slider" min="1" max="30" value="8" class="maritime-slider" oninput="updateTcoSimulator()">
+                                <div class="flex justify-between text-xs text-slateMuted mt-1">
+                                    <span>1</span>
+                                    <span>15</span>
+                                    <span>30</span>
+                                </div>
+                            </div>
+
+                            <!-- Sets per Vessel Selector -->
+                            <div>
+                                <div class="text-sm font-semibold text-ink mb-2" data-i18n="calcSetsLabel">
+                                    Konfigurasi Set per Kapal (MSC.581(110))
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button type="button" id="set-opt-2" onclick="setVesselConfig(2)" class="bg-ink text-white p-3 text-left text-xs font-bold transition-colors">
+                                        <span class="block text-sm mb-0.5" data-i18n="calcSet2Title">2 Set Standar</span>
+                                        <span class="font-normal opacity-85" data-i18n="calcSet2Desc">Semua kapal umum</span>
+                                    </button>
+                                    <button type="button" id="set-opt-4" onclick="setVesselConfig(4)" class="bg-surface text-ink hover:bg-surfaceDeep p-3 text-left text-xs font-bold transition-colors">
+                                        <span class="block text-sm mb-0.5" data-i18n="calcSet4Title">4 Set (2 + 2 Ekstra)</span>
+                                        <span class="font-normal text-slateMuted" data-i18n="calcSet4Desc">Curah organik / tanker</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Calibration Method Selector -->
+                            <div>
+                                <div class="text-sm font-semibold text-ink mb-2" data-i18n="calcCalLabel">
+                                    Metode Kalibrasi &amp; Bump Test Harian
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button type="button" id="cal-opt-xdock" onclick="setCalMode('xdock')" class="bg-rescue text-white p-3 text-left text-xs font-bold transition-colors">
+                                        <span class="block text-sm mb-0.5">Dräger X-dock</span>
+                                        <span class="font-normal opacity-90" data-i18n="calcCalAutoDesc">Otomatis 8&ndash;15 dtk (-70% gas)</span>
+                                    </button>
+                                    <button type="button" id="cal-opt-manual" onclick="setCalMode('manual')" class="bg-surface text-ink hover:bg-surfaceDeep p-3 text-left text-xs font-bold transition-colors">
+                                        <span class="block text-sm mb-0.5" data-i18n="calcCalManTitle">Regulator Manual</span>
+                                        <span class="font-normal text-slateMuted" data-i18n="calcCalManDesc">Aliran manual konvensional</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Live Calculation Results -->
+                        <div class="lg:col-span-7 space-y-6" aria-live="polite">
+                            <div class="flex flex-wrap justify-between items-baseline gap-2">
+                                <h3 class="font-display font-bold text-xl text-ink" data-i18n="calcResultTitle">
+                                    Proyeksi Biaya Kumulatif 5 Tahun (USD)
+                                </h3>
+                                <span id="total-units-badge" class="text-sm font-bold text-slateMuted">
+                                    Total 16 Unit Detektor
+                                </span>
+                            </div>
+
+                            <!-- Comparison Bars -->
+                            <div class="bg-ground p-6 space-y-5">
+                                <!-- Legacy Catalytic Bead Bar -->
+                                <div>
+                                    <div class="flex justify-between text-sm font-semibold mb-1.5">
+                                        <span data-i18n="barLegacyLabel">Jalur Konvensional (Catalytic Bead 4-Gas + Add-on CO₂ + Ganti Sensor Berkala)</span>
+                                        <span id="legacy-cost-val" class="font-bold text-ink">$67.200</span>
+                                    </div>
+                                    <div class="w-full h-5 bg-surface">
+                                        <div id="legacy-bar-fill" class="h-full bg-slateMuted transition-all duration-300" style="width: 100%;"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Dräger NDIR Solution Bar -->
+                                <div>
+                                    <div class="flex justify-between text-sm font-semibold mb-1.5">
+                                        <span data-i18n="barDraegerLabel">Solusi Terpadu Dräger X-am Dual IR NDIR + Manajemen Gas</span>
+                                        <span id="draeger-cost-val" class="font-bold text-rescue">$43.600</span>
+                                    </div>
+                                    <div class="w-full h-5 bg-surface">
+                                        <div id="draeger-bar-fill" class="h-full bg-rescue transition-all duration-300" style="width: 65%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- KPI Breakdown Grid -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div class="bg-ground p-5">
+                                    <div class="text-xs font-semibold text-slateMuted mb-1" data-i18n="kpiSavingsLabel">Penghematan Bersih 5 Tahun</div>
+                                    <div id="net-savings-val" class="font-display font-extrabold text-2xl text-rescue">$23.600</div>
+                                    <div id="savings-pct-val" class="text-xs text-slateMuted mt-1">35% lebih efisien</div>
+                                </div>
+
+                                <div class="bg-ground p-5">
+                                    <div class="text-xs font-semibold text-slateMuted mb-1" data-i18n="kpiSensorLabel">Penghematan Ganti Sensor</div>
+                                    <div id="sensor-savings-val" class="font-display font-extrabold text-2xl text-ink">$19.200</div>
+                                    <div id="kpi-sensor-sub" class="text-xs text-slateMuted mt-1" data-i18n="kpiSensorSub">Umur IR &gt;5 tahun vs. Catalytic Bead</div>
+                                </div>
+
+                                <div class="bg-ground p-5">
+                                    <div class="text-xs font-semibold text-slateMuted mb-1" data-i18n="kpiDetentionLabel">Mitigasi Penahanan PSC</div>
+                                    <div class="font-display font-extrabold text-2xl text-ink">$35.000<span class="text-sm font-normal text-slateMuted">/hari</span></div>
+                                    <div class="text-xs text-slateMuted mt-1" data-i18n="kpiDetentionSub">Tolok ukur kerugian off-hire</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dräger Technical Portfolio & Indonesian Service Ecosystem -->
+                <div class="bg-surface p-6 sm:p-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <div class="lg:col-span-7 space-y-5">
+                            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-ink" data-i18n="draegerTitle">
+                                Solusi Teknologi Dräger &amp; Dukungan Ekosistem Indonesia
+                            </h3>
+                            <p class="text-sm sm:text-base text-slateMuted leading-relaxed" data-i18n="draegerIntro">
+                                Sebagai manufaktur spesialis keselamatan maritim, Dräger merancang perangkat keras dan sistem kalibrasi otomatis yang menjawab langsung seluruh persyaratan MSC.581(110) dan ISO 19891-1:2017.
+                            </p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                <div class="bg-ground p-5">
+                                    <h4 class="font-bold text-base text-ink mb-1.5">Dräger X-am 5000 / 5600 / 8000</h4>
+                                    <p class="text-sm text-slateMuted leading-relaxed" data-i18n="draegerProd1">
+                                        Detektor multi-gas (hingga 7 gas simultan) dengan sensor <strong>Dual IR Ex/CO₂ (NDIR)</strong> yang kebal racun katalitik, bekerja pada kondisi 0% oksigen, serta dilengkapi pompa eksternal dengan jangkauan selang hingga <strong>45 meter</strong> untuk uji ruang tertutup dari dek aman.
+                                    </p>
+                                </div>
+                                <div class="bg-ground p-5">
+                                    <h4 class="font-bold text-base text-ink mb-1.5">Dräger X-dock Calibration Station</h4>
+                                    <p class="text-sm text-slateMuted leading-relaxed" data-i18n="draegerProd2">
+                                        Stasiun uji otomatis yang menyelesaikan <em>bump test</em> dan kalibrasi dalam 8–15 detik dengan konsumsi gas minimal, serta menyimpan log audit kalibrasi dalam format PDF untuk verifikasi langsung inspektur Port State Control.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Local Support Block (Strictly using authorized phrasing without explicit partner name) -->
+                        <div class="lg:col-span-5 bg-ink text-white p-6 sm:p-8 flex flex-col justify-between">
+                            <div>
+                                <div class="text-rescue font-bold text-xs mb-2" data-i18n="localBadge">Infrastruktur Purna Jual Nasional</div>
+                                <h4 class="font-display font-bold text-xl text-white mb-3" data-i18n="localTitle">
+                                    Dukungan Tim Servis Dräger &amp; Jaringan Sales Channel Partner
+                                </h4>
+                                <p class="text-sm text-gray-300 leading-relaxed mb-4" data-i18n="localBody1">
+                                    Untuk mengatasi tantangan rantai pasok kalibrasi di wilayah kepulauan Indonesia, keberlanjutan operasional armada didukung penuh oleh <strong>tim servis lokal Dräger Indonesia bersama dukungan jaringan resmi Sales Channel Partner Dräger</strong>.
+                                </p>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n="localBody2">
+                                    Kolaborasi ini menjamin kalibrasi laboratorium berstandar pabrikan, pengujian kelayakan sensor NDIR, ketersediaan tabung gas kalibrasi tersertifikasi, serta distribusi suku cadang resmi di berbagai pelabuhan operasional Indonesia.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER: Regulatory Citations & Legal Disclaimer -->
+    <footer class="bg-ink text-gray-300 py-14 sm:py-16">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10">
+                <div class="lg:col-span-6 space-y-3">
+                    <div class="flex items-center gap-2.5 text-white font-display font-extrabold text-base">
+                        <span class="w-3 h-3 bg-rescue inline-block" aria-hidden="true"></span>
+                        <span data-i18n="footerTitle">Riset Hukum Maritim &amp; Keselamatan Ruang Tertutup</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="footerDisclaimer">
+                        Peringatan Hukum: Dokumen infografis interaktif ini disusun sebagai analisis riset regulasi dan teknis maritim. Selalu lakukan konfirmasi tertulis dengan Administrasi Bendera (Flag State), Badan Klasifikasi, dan Safety Management System (SMS) kapal sebelum menetapkan spesifikasi pengadaan.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-6 space-y-2 text-xs sm:text-sm">
+                    <div class="font-bold text-white mb-2" data-i18n="footerSourcesHeading">Rujukan Regulasi &amp; Standar Utama:</div>
+                    <ul class="space-y-1.5 text-gray-400">
+                        <li>&bull; SOLAS Chapter XI-1, Regulation 7 &amp; IMO Resolution MSC.380(94) (Entry into force: 1 July 2016)</li>
+                        <li>&bull; IMO Resolution MSC.581(110) — Revised Recommendations for Entering Enclosed Spaces Aboard Ships (27 June 2025)</li>
+                        <li>&bull; IMO Circular MSC.1/Circ.1477 (Sampling Guidelines) &amp; MSC.1/Circ.1561 (Calibration vs. Bump Test)</li>
+                        <li>&bull; ISO 19891-1:2017 — Ships and marine technology: Portable gas detectors for enclosed spaces</li>
+                        <li>&bull; IMSBC Code (SOLAS VI/1-2), ISM Code Part A Sec. 1.2.3 &amp; Ditjen Hubla NCVS / KP-1011/DJPL</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Script: Bilingual Engine (ID/EN), Interactive Tabs, Cargo Filter & TCO Calculator -->
+    <script>
+        let currentLang = 'id';
+        let currentMilestoneIdx = 0;
+        let currentCargoFilter = 'all';
+        let vesselSetsPerShip = 2;
+        let calMode = 'xdock';
+
+        const translations = {
+            id: {
+                skipLink: "Langsung ke konten utama",
+                brandTitle: "Riset Hukum Maritim & Keselamatan SOLAS",
+                navAudit: "Audit Dokumen",
+                navTimeline: "Garis Waktu",
+                navCargo: "Muatan & Stratifikasi",
+                navSensors: "Sensor NDIR",
+                navIndonesia: "Kesiapan Indonesia",
+                navSimulator: "Strategi & TCO",
+                heroContext: "SOLAS Bab XI-1 Regulasi 7 • Resolusi IMO MSC.581(110) • Penegakan Port State Control",
+                heroTitle: "Regulasi Detektor Gas Ruang Tertutup Kapal",
+                heroLead: "Investigasi penegakan hukum maritim terhadap pergeseran standar empat gas wajib (1 Juli 2016) menuju mandat evaluasi Karbon Dioksida (CO₂) dalam Resolusi IMO MSC.581(110) (diadopsi 27 Juni 2025), serta mekanisme penegakan de facto melalui ISM Code, IMSBC Code, dan inspeksi Port State Control.",
+                heroSummaryHeading: "Intisari Penegakan Hukum",
+                heroSummaryBody: "Meskipun MSC.581(110) berstatus resolusi pedoman teknis, kegagalan memutakhirkan sistem deteksi CO₂ untuk muatan organik memicu temuan defisiensi mayor ISM Code dan penahanan kapal oleh otoritas pelabuhan.",
+                heroCtaAudit: "Lihat Verifikasi Dokumen",
+                heroCtaSim: "Kalkulator TCO 5-Tahun",
+                stat1Val: "4 → 5 Gas",
+                stat1Label: "Perluasan Parameter Sensor",
+                stat1Desc: "O₂, LEL, H₂S, dan CO (wajib SOLAS XI-1/7) diperluas dengan deteksi optik CO₂ untuk ruang berisiko penipisan oksigen.",
+                stat2Label: "Ambang Masuk Oksigen Presisi",
+                stat2Desc: "MSC.581(110) Paragraf 7.4 menetapkan pembacaan stabil O₂ sebesar 20,9% volume sebelum personel diizinkan masuk.",
+                stat3Label: "Batas Maksimum CO₂ (5.000 ppm)",
+                stat3Desc: "Batas aman paparan Karbon Dioksida sebelum masuk, disertai ambang gas mudah terbakar <1% LFL dan toksik <50% OEL.",
+                stat4Val: "2 + 2 Set",
+                stat4Label: "Alokasi Perangkat Kapal",
+                stat4Desc: "Rekomendasi minimum 2 set untuk semua kapal, ditambah 2 set tambahan bagi kapal pengangkut muatan penghasil uap berbahaya.",
+                auditHeading: "Verifikasi & Koreksi Dokumen Riset",
+                auditSubheading: "Evaluasi forensik terhadap ketepatan hukum dokumen riset yang diunggah. Meskipun dasar regulasi SOLAS XI-1/7 dan penolakan mitos tanggal universal 1 Januari 2026 sudah tepat, terdapat tiga celah penegakan hukum yang wajib dikoreksi.",
+                validHeading: "Temuan Dokumen Riset yang Terverifikasi Benar",
+                valid1Title: "Mandat Dasar 4 Gas SOLAS XI-1/7",
+                valid1Body: "Tepat. Berlaku sejak 1 Juli 2016 melalui Resolusi MSC.380(94), mewajibkan kapal konvensi membawa instrumen pengujian atmosfer portabel untuk O₂, gas/uap mudah terbakar, H₂S, dan CO beserta sarana kalibrasi yang sesuai.",
+                valid2Title: "Bantahan Tanggal Universal 1 Januari 2026",
+                valid2Body: "Tepat. Tidak ada amendemen teks traktat SOLAS yang memaksa seluruh kapal dunia mengganti unit ke detektor 5-gas tepat pada 1 Januari 2026. Adopsi MSC.581(110) pada 27 Juni 2025 adalah resolusi pedoman teknis.",
+                valid3Title: "Standar Kinerja ISO 19891-1:2017",
+                valid3Body: "Tepat. Acuan ISO 19891-1:2017 secara spesifik mengatur persyaratan teknis instrumen detektor gas portabel untuk pengujian ruang tertutup di kapal, termasuk kompensasi jeda selang sampling dan proteksi lingkungan laut.",
+                corrTag: "Koreksi Hukum Kritis",
+                corr1Title: "Jembatan Penegakan De Facto melalui ISM Code",
+                corr1Claim: "<strong class='text-ink'>Kekurangan Dokumen:</strong> Menyimpulkan MSC.581(110) 'hanya rekomendasi' sehingga tidak mengikat tanpa aturan nasional baru.",
+                corr1Fix: "<strong class='text-ink'>Koreksi Hukum:</strong> Berdasarkan <em>ISM Code Klausul 1.2.3 & 10.1</em>, Safety Management System (SMS) perusahaan wajib mengadopsi pedoman keselamatan terbaru IMO. Inspektur Port State Control (PSC) menahan kapal melalui kode defisiensi ISM (15150) jika prosedur ruang tertutup kapal gagal mengakomodasi evaluasi CO₂ dan jumlah set MSC.581(110).",
+                corr1Source: "Sumber: ISM Code Part A Sec. 1.2.3 & Tokyo MOU CIC Guidelines",
+                corr2Title: "Mandat Mengikat CO₂ dalam IMSBC Code",
+                corr2Claim: "<strong class='text-ink'>Kekurangan Dokumen:</strong> Memposisikan sensor CO₂ semata-mata sebagai opsi tambahan sukarela di luar SOLAS.",
+                corr2Fix: "<strong class='text-ink'>Koreksi Hukum:</strong> Di bawah <em>SOLAS Bab VI Regulasi 1-2</em>, <strong>IMSBC Code</strong> bersifat wajib secara hukum internasional. Untuk muatan curah padat organik dan penguras oksigen (batu bara, pelet kayu, bungkil biji), jadwal individu IMSBC Code mewajibkan pengukuran atmosfer spesifik termasuk konsentrasi CO₂ sebelum akses palka.",
+                corr2Source: "Sumber: SOLAS VI/1-2 & IMSBC Code (Res. MSC.268(85) amandemen terkini)",
+                corr3Title: "Pemisahan Hukum Bump Test vs. Kalibrasi Formal",
+                corr3Claim: "<strong class='text-ink'>Kekurangan Dokumen:</strong> Menggabungkan kalibrasi dan bump test dalam satu daftar periksa umum tanpa pembedaan status audit.",
+                corr3Fix: "<strong class='text-ink'>Koreksi Hukum:</strong> <em>IMO MSC.1/Circ.1561</em> menetapkan Interpretasi Terpadu bahwa uji fungsi harian (<em>bump test</em>) sebelum masuk ruang tertutup <strong>tidak menggantikan</strong> kalibrasi berkala bersertifikat sesuai panduan pabrikan. Kedua catatan ini diaudit secara terpisah oleh PSC.",
+                corr3Source: "Sumber: IMO Circular MSC.1/Circ.1561 (28 November 2016)",
+                timelineHeading: "Sebelumnya Bagaimana & Garis Waktu Implementasi",
+                timelineSubheading: "Telusuri transisi regulasi maritim internasional dari era pedoman sukarela tanpa instrumen standar hingga rezim kepatuhan atmosfer terpadu 2025–2026. Pilih tahapan tanggal di bawah untuk melihat rincian hukum.",
+                prevEraBadge: "Kondisi Historis (Pra-2016)",
+                prevEraText: "Sebelum 1 Juli 2016, SOLAS tidak mewajibkan detektor multi-gas portabel. Kapal hanya mengandalkan Resolusi A.1050(27) yang tidak mengikat dan sering kali hanya mengukur kadar Oksigen tunggal, menyebabkan tingginya angka kematian berantai akibat gas H₂S dan CO₂ yang tak terdeteksi.",
+                msInstrLabel: "Instrumen Hukum",
+                msImpactLabel: "Dampak Operasional",
+                cargoHeading: "Arah Regulasi: Muatan IMSBC Code & Stratifikasi Palka",
+                cargoSubheading: "Tingginya angka kematian akibat penipisan oksigen dan akumulasi CO₂ pada kapal curah mendorong lahirnya MSC.581(110). Evaluasi bahaya berdasarkan jenis muatan dan mekanisme pelapisan berat jenis gas di dalam ruang muat.",
+                cargoBtnAll: "Semua Muatan Berisiko",
+                cargoBtnCoal: "Batu Bara (Coal)",
+                cargoBtnWood: "Pelet & Serpihan Kayu",
+                cargoBtnDri: "Besi Spons (DRI / HBI)",
+                cargoBtnSeed: "Bungkil Biji (Seed Cake)",
+                stratTitle: "Stratifikasi Gas & Pengambilan Sampel 3-Level",
+                stratBody: "Mengacu pada <strong>IMO MSC.1/Circ.1477</strong> dan <strong>MSC.581(110)</strong>, gas berbahaya terpisah berdasarkan berat jenis relatif terhadap udara (SG = 1,0). Pengujian satu titik di lubang akses atas gagal mendeteksi kantong CO₂ pekat di dasar palka.",
+                stratZ1Title: "Zona Atas (SG < 1,0):",
+                stratZ1Desc: " Metana (CH₄, SG 0,55) dan Hidrogen (H₂, SG 0,07) terakumulasi di bawah ambang palka.",
+                stratZ2Title: "Zona Tengah (SG ≈ 1,0):",
+                stratZ2Desc: " Karbon Monoksida (CO, SG 0,97) bercampur merata dan menggeser keseimbangan O₂ (20,9%).",
+                stratZ3Title: "Zona Dasar (SG > 1,0):",
+                stratZ3Desc: " Karbon Dioksida (CO₂, SG 1,52) dan Hidrogen Sulfida (H₂S, SG 1,19) mengendap di dasar tangki/palka.",
+                svgDeck: "DEK UTAMA (ZONA AMAN OPERATOR)",
+                svgPtw: "PTW MAX 8 JAM",
+                svgTopTitle: "LEVEL 1 — ZONA ATAS (GAS RINGAN)",
+                svgTopSub: "Metana (CH₄) • Hidrogen (H₂) • Risiko Ledakan LEL",
+                svgMidTitle: "LEVEL 2 — ZONA TENGAH (BERAT JENIS NETRAL)",
+                svgMidSub: "Karbon Monoksida (CO) • Verifikasi Oksigen 20,9% Vol",
+                svgBotTitle: "LEVEL 3 — ZONA DASAR (GAS BERAT MENGENDAP)",
+                svgBotSub: "Karbon Dioksida (CO₂ <0,5%) • Hidrogen Sulfida (H₂S)",
+                svgFooterNote: "Wajib pengujian berurutan dari dek luar + pemantauan personal berkelanjutan selama personel di dalam",
+                sensorHeading: "Pemenuhan Teknis: Arsitektur Sensor Catalytic Bead vs. NDIR",
+                sensorSubheading: "Mengapa pemilihan teknologi sensor menentukan hidup dan mati awak kapal di ruang palka inert atau minim oksigen, serta standar sertifikasi instrumen menurut ISO 19891-1:2017.",
+                sensorSvgTitle: "Perbandingan Mekanisme Deteksi pada Atmosfer Minim Oksigen (<10% O₂)",
+                svgPelHead: "SENSOR CATALYTIC BEAD",
+                svgPelSub: "Prinsip Oksidasi Pembakaran Filamen",
+                svgPelReq: "BUTUH ≥10% O₂",
+                svgPelNoCo2: "Tidak ukur CO₂",
+                svgPelFail1: "GAGAL DI RUANG INERT (0% O₂)",
+                svgPelFail2: "Menampilkan '0% LEL' palsu saat gas",
+                svgPelFail3: "ledak pekat & rentan keracunan silikon/H₂S",
+                svgNdirHead: "SENSOR NDIR (OPTIK INFRAMERAH)",
+                svgNdirSub: "Hukum Penyerapan Spektrum Beer-Lambert",
+                svgNdirZero: "Akurat pada 0% – 21% Oksigen",
+                svgNdirOk1: "DETEKSI PRESISI TANPA OKSIGEN",
+                svgNdirOk2: "Mengukur LEL + CO₂ simultan, kebal",
+                svgNdirOk3: "racun katalis, masa pakai >5 tahun",
+                isoChecklistTitle: "Daftar Periksa Teknis ISO 19891-1:2017 & Audit PSC",
+                chk1Title: "Sertifikasi Jenis (Type Approval) Marine",
+                chk1Desc: "Memiliki persetujuan MED (Wheelmark) atau badan klasifikasi IACS sesuai ISO 19891-1:2017, termasuk peringkat keselamatan intrinsik (ATEX/IECEx Zona 0/1) dan proteksi air/debu minimum IP65/IP67.",
+                chk2Title: "Kompensasi Waktu Jeda Selang (T90 Lag)",
+                chk2Desc: "Prosedur SMS wajib memperhitungkan waktu tempuh udara melalui selang sampling (umumnya 1–2 detik per meter panjang selang) sebelum pembacaan dianggap stabil.",
+                chk3Title: "Enclosed Space Register & Izin Kerja (PTW)",
+                chk3Desc: "Daftar inventaris seluruh ruang tertutup di atas kapal harus diperbarui berkala, dan setiap izin masuk (Permit to Work) hanya berlaku maksimum 8 jam atau hingga ventilasi dihentikan.",
+                indoHeading: "Kesiapan & Tantangan Implementasi di Indonesia",
+                indoSubheading: "Evaluasi kesiapan yurisdiksi maritim Indonesia di bawah Direktorat Jenderal Perhubungan Laut (Ditjen Hubla), mencakup kesenjangan armada domestik, rantai pasok kalibrasi kepulauan, dan perlindungan tri-pilar operasional.",
+                indoRegTitle: "Kerangka Hukum Nasional Ditjen Hubla",
+                indoRegBody1: "Indonesia telah meratifikasi konvensi SOLAS untuk kapal berbendera Indonesia pelayaran internasional dan menerbitkan <strong>Non-Convention Vessel Standard (NCVS)</strong> (KM 65 Tahun 2009 / PM 39 Tahun 2016 beserta petunjuk teknis Bab II & V) bagi kapal domestik non-konvensi.",
+                indoRegBody2: "Aturan nasional serta <em>SOP Penanganan Barang Berbahaya (KP-1011/DJPL)</em> mewajibkan prosedur izin masuk ruang tertutup dan alat deteksi gas beracun sebelum inspeksi tangki atau palka.",
+                indoRegStatus: "Status Kesiapan: Siap secara normatif untuk kapal internasional; memerlukan penguatan pengawasan & logistik pada armada domestik.",
+                chal1Tag: "Tantangan Armada",
+                chal1Title: "Kesenjangan Kapal Domestik vs. Samudra",
+                chal1Body: "Kapal niaga internasional patuh karena diaudit Tokyo MOU, sedangkan pelayaran rakyat dan kapal curah domestik kecil terkendala biaya peremajaan detektor 4-gas lama ke sensor NDIR 5-gas.",
+                chal2Tag: "Tantangan Logistik",
+                chal2Title: "Distribusi Gas Kalibrasi Kepulauan",
+                chal2Body: "Tabung gas kalibrasi bertekanan (Dangerous Goods) sulit dikirim secara cepat ke pelabuhan perintis dan terminal khusus di luar hub utama seperti Tanjung Priok, Surabaya, dan Batam.",
+                chal3Tag: "Tantangan Kognitif",
+                chal3Title: "Budaya Keselamatan & Kesalahan Reset",
+                chal3Body: "Kecelakaan sering dipicu oleh kebiasaan melakukan penyetelan nol (fresh-air zeroing) di area terkontaminasi atau mengabaikan bump test harian karena dianggap menghambat bongkar muat.",
+                triTitle: "Dampak Perlindungan Tri-Pilar dalam Penerapan Regulasi",
+                tri1Tag: "Pilar 1 • Perlindungan Personel",
+                tri1Title: "Mencegah Asfiksia Senyap & Kematian Berantai",
+                tri1Body: "Karbon Dioksida tidak berbau dan melumpuhkan pernapasan dalam hitungan detik. Pemantauan personal berkelanjutan (continuous personal monitoring) memberikan alarm instan sebelum ambang mematikan tercapai, menghentikan naluri penyelamatan tanpa alat bantu napas.",
+                tri2Tag: "Pilar 2 • Perlindungan Aset Perusahaan",
+                tri2Title: "Mencegah Ledakan Palka & Penahanan Kapal",
+                tri2Body: "Sensor NDIR mendeteksi akumulasi Metana dan Hidrogen di ruang muat inert secara akurat, mencegah ledakan struktural saat pembukaan palka serta menghindarkan kerugian detensi PSC yang mencapai rata-rata USD $35.000 per hari.",
+                tri3Tag: "Pilar 3 • Perlindungan Lingkungan Laut",
+                tri3Title: "Mitigasi Tumpahan Minyak & Pencemaran Kargo",
+                tri3Body: "Mengeliminasi kebakaran ruang mesin, tangki bahan bakar, dan ledakan kargo curah berbahaya secara langsung mencegah kebocoran bunker oil dan tumpahan muatan beracun ke perairan sensitif Indonesia.",
+                simHeading: "Sweet Spot Strategy & Kalkulator TCO 5-Tahun",
+                simSubheading: "Strategi pengadaan berimbang agar keselamatan kru dan kepatuhan audit PSC terjamin sepenuhnya tanpa membebani arus kas perusahaan pelayaran.",
+                sweet1Title: "1. Pendekatan Bertahap (Phased Add-On)",
+                sweet1Body: "Pertahankan detektor 4-gas eksisting yang masih laik kalibrasi untuk ruang non-organik, dan lengkapi armada curah dengan unit deteksi CO₂ optik tambahan secara bertahap sesuai profil muatan kapal.",
+                sweet2Title: "2. Fokus Total Cost of Ownership (TCO)",
+                sweet2Body: "Hindari perangkap harga beli murah dengan sensor katalitik yang harus diganti setiap 12–18 bulan. Sensor NDIR memiliki masa pakai >5 tahun tanpa penggantian suku cadang berkala.",
+                sweet3Title: "3. Otomatisasi Pengujian & Log Audit PSC",
+                sweet3Body: "Pemborosan terbesar di kapal terjadi saat membuka katup tabung gas kalibrasi secara manual. Stasiun pengujian otomatis memangkas konsumsi gas hingga 70% sekaligus mencetak bukti audit PDF.",
+                calcControlTitle: "Parameter Simulasi Armada",
+                calcVesselLabel: "Jumlah Kapal dalam Armada",
+                calcSetsLabel: "Konfigurasi Set per Kapal (MSC.581(110))",
+                calcSet2Title: "2 Set Standar",
+                calcSet2Desc: "Semua kapal umum",
+                calcSet4Title: "4 Set (2 + 2 Ekstra)",
+                calcSet4Desc: "Curah organik / tanker",
+                calcCalLabel: "Metode Kalibrasi & Bump Test Harian",
+                calcCalAutoDesc: "Otomatis 8–15 dtk (-70% gas)",
+                calcCalManTitle: "Regulator Manual",
+                calcCalManDesc: "Aliran manual konvensional",
+                calcResultTitle: "Proyeksi Biaya Kumulatif 5 Tahun (USD)",
+                barLegacyLabel: "Jalur Konvensional (Catalytic Bead 4-Gas + Add-on CO₂ + Ganti Sensor Berkala)",
+                barDraegerLabel: "Solusi Terpadu Dräger X-am Dual IR NDIR + Manajemen Gas",
+                kpiSavingsLabel: "Penghematan Bersih 5 Tahun",
+                kpiSensorLabel: "Penghematan Ganti Sensor",
+                kpiSensorSub: "Umur IR >5 tahun vs. Catalytic Bead",
+                kpiDetentionLabel: "Mitigasi Penahanan PSC",
+                kpiDetentionSub: "Tolok ukur kerugian off-hire",
+                draegerTitle: "Solusi Teknologi Dräger & Dukungan Ekosistem Indonesia",
+                draegerIntro: "Sebagai manufaktur spesialis keselamatan maritim, Dräger merancang perangkat keras dan sistem kalibrasi otomatis yang menjawab langsung seluruh persyaratan MSC.581(110) dan ISO 19891-1:2017.",
+                draegerProd1: "Detektor multi-gas (hingga 7 gas simultan) dengan sensor <strong>Dual IR Ex/CO₂ (NDIR)</strong> yang kebal racun katalitik, bekerja pada kondisi 0% oksigen, serta dilengkapi pompa eksternal dengan jangkauan selang hingga <strong>45 meter</strong> untuk uji ruang tertutup dari dek aman.",
+                draegerProd2: "Stasiun uji otomatis yang menyelesaikan <em>bump test</em> dan kalibrasi dalam 8–15 detik dengan konsumsi gas minimal, serta menyimpan log audit kalibrasi dalam format PDF untuk verifikasi langsung inspektur Port State Control.",
+                localBadge: "Infrastruktur Purna Jual Nasional",
+                localTitle: "Dukungan Tim Servis Dräger & Jaringan Sales Channel Partner",
+                localBody1: "Untuk mengatasi tantangan rantai pasok kalibrasi di wilayah kepulauan Indonesia, keberlanjutan operasional armada didukung penuh oleh <strong>tim servis lokal Dräger Indonesia bersama dukungan jaringan resmi Sales Channel Partner Dräger</strong>.",
+                localBody2: "Kolaborasi ini menjamin kalibrasi laboratorium berstandar pabrikan, pengujian kelayakan sensor NDIR, ketersediaan tabung gas kalibrasi tersertifikasi, serta distribusi suku cadang resmi di berbagai pelabuhan operasional Indonesia.",
+                footerTitle: "Riset Hukum Maritim & Keselamatan Ruang Tertutup",
+                footerDisclaimer: "Peringatan Hukum: Dokumen infografis interaktif ini disusun sebagai analisis riset regulasi dan teknis maritim. Selalu lakukan konfirmasi tertulis dengan Administrasi Bendera (Flag State), Badan Klasifikasi, dan Safety Management System (SMS) kapal sebelum menetapkan spesifikasi pengadaan.",
+                footerSourcesHeading: "Rujukan Regulasi & Standar Utama:"
+            },
+            en: {
+                skipLink: "Skip to main content",
+                brandTitle: "Maritime Law Enforcement & SOLAS Safety Research",
+                navAudit: "Document Audit",
+                navTimeline: "Legal Timeline",
+                navCargo: "Cargo & Stratification",
+                navSensors: "NDIR Sensors",
+                navIndonesia: "Indonesia Readiness",
+                navSimulator: "Strategy & TCO",
+                heroContext: "SOLAS Chapter XI-1 Regulation 7 • IMO Resolution MSC.581(110) • Port State Control Enforcement",
+                heroTitle: "Shipboard Enclosed Space Gas Detection Regulations",
+                heroLead: "A maritime law enforcement investigation into the regulatory shift from the mandatory four-gas baseline (1 July 2016) toward Carbon Dioxide (CO₂) atmosphere evaluation under IMO Resolution MSC.581(110) (adopted 27 June 2025), enforced de facto via the ISM Code, IMSBC Code, and Port State Control inspections.",
+                heroSummaryHeading: "Enforcement Bottom Line",
+                heroSummaryBody: "Although MSC.581(110) is formally a recommendatory resolution, failing to upgrade CO₂ detection capabilities for organic cargoes triggers major ISM Code non-conformities and port state detention.",
+                heroCtaAudit: "Review Legal Audit",
+                heroCtaSim: "5-Year TCO Simulator",
+                stat1Val: "4 → 5 Gases",
+                stat1Label: "Sensor Parameter Expansion",
+                stat1Desc: "O₂, LEL, H₂S, and CO (SOLAS XI-1/7 baseline) expanded with optical CO₂ detection for oxygen-depleting spaces.",
+                stat2Label: "Exact Oxygen Entry Threshold",
+                stat2Desc: "MSC.581(110) Paragraph 7.4 mandates a steady oxygen reading of 20.9% by volume prior to personnel entry.",
+                stat3Label: "Maximum CO₂ Limit (5,000 ppm)",
+                stat3Desc: "Pre-entry Carbon Dioxide safety threshold, paired with <1% LFL flammable vapors and <50% OEL toxic limits.",
+                stat4Val: "2 + 2 Sets",
+                stat4Label: "Vessel Equipment Allocation",
+                stat4Desc: "Minimum 2 sets recommended for all ships, plus 2 additional sets for ships carrying cargoes emitting hazardous vapors.",
+                auditHeading: "Research Document Verification & Legal Audit",
+                auditSubheading: "A forensic legal review of the uploaded research brief. While its identification of SOLAS XI-1/7 and refutation of a universal 1 January 2026 treaty mandate are accurate, three critical enforcement gaps require correction.",
+                validHeading: "Verified Accurate Findings in Uploaded Brief",
+                valid1Title: "SOLAS XI-1/7 Mandatory 4-Gas Baseline",
+                valid1Body: "Accurate. Effective 1 July 2016 via Resolution MSC.380(94), requiring convention ships to carry portable atmosphere testing instruments for O₂, flammable gases/vapors, H₂S, and CO, plus suitable calibration means.",
+                valid2Title: "Refutation of Universal 1 January 2026 Cutoff",
+                valid2Body: "Accurate. No SOLAS treaty amendment forces every vessel globally to replace units with 5-gas detectors on 1 January 2026. MSC.581(110), adopted 27 June 2025, is a revised technical recommendation.",
+                valid3Title: "ISO 19891-1:2017 Performance Standard",
+                valid3Body: "Accurate. ISO 19891-1:2017 governs portable gas detectors used for atmosphere testing of shipboard enclosed spaces, including sampling hose lag compensation and marine environmental durability.",
+                corrTag: "Critical Legal Correction",
+                corr1Title: "De Facto Enforcement Bridge via ISM Code",
+                corr1Claim: "<strong class='text-ink'>Document Gap:</strong> Concluding that MSC.581(110) is 'merely a recommendation' and non-binding absent new national statutes.",
+                corr1Fix: "<strong class='text-ink'>Legal Correction:</strong> Under <em>ISM Code Clauses 1.2.3 & 10.1</em>, a company's Safety Management System (SMS) must incorporate applicable IMO safety guidelines. Port State Control (PSC) detains vessels under ISM deficiency code (15150) if shipboard procedures omit CO₂ risk evaluation and MSC.581(110) set allocations.",
+                corr1Source: "Source: ISM Code Part A Sec. 1.2.3 & Tokyo MOU CIC Guidelines",
+                corr2Title: "Binding CO₂ Mandate under IMSBC Code",
+                corr2Claim: "<strong class='text-ink'>Document Gap:</strong> Framing CO₂ sensing purely as a discretionary add-on outside binding SOLAS mandates.",
+                corr2Fix: "<strong class='text-ink'>Legal Correction:</strong> Under <em>SOLAS Chapter VI Regulation 1-2</em>, the <strong>IMSBC Code</strong> is legally mandatory. For organic and oxygen-depleting solid bulk cargoes (coal, wood pellets, seed cake), individual IMSBC schedules mandate specific atmosphere testing—including CO₂ concentration—prior to hold entry.",
+                corr2Source: "Source: SOLAS VI/1-2 & IMSBC Code (Res. MSC.268(85) as amended)",
+                corr3Title: "Legal Separation of Bump Test vs. Calibration",
+                corr3Claim: "<strong class='text-ink'>Document Gap:</strong> Grouping calibration and bump testing into a single procurement item without distinguishing audit compliance.",
+                corr3Fix: "<strong class='text-ink'>Legal Correction:</strong> <em>IMO MSC.1/Circ.1561</em> establishes a Unified Interpretation that pre-entry daily functional checks (<em>bump tests</em>) <strong>do not replace</strong> formal periodic calibration per manufacturer instructions. PSC inspectors audit both records separately.",
+                corr3Source: "Source: IMO Circular MSC.1/Circ.1561 (28 November 2016)",
+                timelineHeading: "Historical Baseline & Implementation Timeline",
+                timelineSubheading: "Trace the evolution of international maritime regulations from voluntary guidelines without instrument standards to the integrated 2025–2026 enforcement regime. Select a milestone date below to inspect legal details.",
+                prevEraBadge: "Historical Baseline (Pre-2016)",
+                prevEraText: "Prior to 1 July 2016, SOLAS did not mandate portable multi-gas detectors. Vessels relied on non-binding Resolution A.1050(27) and frequently used single-gas oxygen meters, resulting in chain-reaction fatalities from undetected H₂S and CO₂.",
+                msInstrLabel: "Legal Instrument",
+                msImpactLabel: "Operational Impact",
+                cargoHeading: "Regulatory Trajectory: IMSBC Cargoes & Hold Stratification",
+                cargoSubheading: "High fatality rates from oxygen depletion and CO₂ accumulation aboard bulk carriers directly prompted MSC.581(110). Evaluate hazards by cargo profile and specific-gravity gas layering inside cargo holds.",
+                cargoBtnAll: "All High-Risk Cargoes",
+                cargoBtnCoal: "Coal (IMSBC Group A/B)",
+                cargoBtnWood: "Wood Pellets & Woodchips",
+                cargoBtnDri: "Direct Reduced Iron (DRI)",
+                cargoBtnSeed: "Seed Cake & Agro-Bulk",
+                stratTitle: "Gas Stratification & 3-Level Remote Sampling",
+                stratBody: "Pursuant to <strong>IMO MSC.1/Circ.1477</strong> and <strong>MSC.581(110)</strong>, hazardous gases separate by specific gravity relative to air (SG = 1.0). Single-point testing at the upper hatch fails to detect dense CO₂ pockets at the hold floor.",
+                stratZ1Title: "Top Zone (SG < 1.0):",
+                stratZ1Desc: " Methane (CH₄, SG 0.55) and Hydrogen (H₂, SG 0.07) accumulate beneath the hatch coaming.",
+                stratZ2Title: "Middle Zone (SG ≈ 1.0):",
+                stratZ2Desc: " Carbon Monoxide (CO, SG 0.97) disperses evenly and displaces the 20.9% O₂ baseline.",
+                stratZ3Title: "Bottom Zone (SG > 1.0):",
+                stratZ3Desc: " Carbon Dioxide (CO₂, SG 1.52) and Hydrogen Sulfide (H₂S, SG 1.19) sink to tank/hold bottoms.",
+                svgDeck: "MAIN DECK (SAFE OPERATOR ZONE)",
+                svgPtw: "PTW MAX 8 HRS",
+                svgTopTitle: "LEVEL 1 — TOP ZONE (LIGHTER-THAN-AIR GASES)",
+                svgTopSub: "Methane (CH₄) • Hydrogen (H₂) • LEL Explosion Hazard",
+                svgMidTitle: "LEVEL 2 — MIDDLE ZONE (NEUTRAL DENSITY)",
+                svgMidSub: "Carbon Monoxide (CO) • Verify 20.9% Vol Oxygen",
+                svgBotTitle: "LEVEL 3 — BOTTOM ZONE (HEAVY SINKING GASES)",
+                svgBotSub: "Carbon Dioxide (CO₂ <0.5%) • Hydrogen Sulfide (H₂S)",
+                svgFooterNote: "Mandatory sequential remote sampling from outer deck + continuous personal monitoring during entry",
+                sensorHeading: "Technical Compliance: Catalytic Bead vs. NDIR Sensor Architecture",
+                sensorSubheading: "Why sensor physics determines crew survival inside inerted or oxygen-depleted holds, alongside instrument certification rules under ISO 19891-1:2017.",
+                sensorSvgTitle: "Detection Mechanism Comparison in Oxygen-Depleted Atmospheres (<10% O₂)",
+                svgPelHead: "CATALYTIC BEAD SENSOR",
+                svgPelSub: "Filament Combustion Oxidation Principle",
+                svgPelReq: "REQUIRES ≥10% O₂",
+                svgPelNoCo2: "Cannot measure CO₂",
+                svgPelFail1: "FAILS IN INERT HOLDS (0% O₂)",
+                svgPelFail2: "Displays false '0% LEL' in explosive gas",
+                svgPelFail3: "& suffers silicone / H₂S catalyst poisoning",
+                svgNdirHead: "NDIR SENSOR (OPTICAL INFRARED)",
+                svgNdirSub: "Beer-Lambert Spectral Absorption Law",
+                svgNdirZero: "Accurate across 0% – 21% Oxygen",
+                svgNdirOk1: "PRECISION DETECTION WITHOUT OXYGEN",
+                svgNdirOk2: "Simultaneous LEL + CO₂ sensing, immune",
+                svgNdirOk3: "to catalyst poison, >5-year sensor lifespan",
+                isoChecklistTitle: "ISO 19891-1:2017 & PSC Audit Technical Checklist",
+                chk1Title: "Marine Type Approval Certification",
+                chk1Desc: "Must hold MED (Wheelmark) or IACS class approval under ISO 19891-1:2017, including intrinsic safety rating (ATEX/IECEx Zone 0/1) and minimum IP65/IP67 water/dust ingress protection.",
+                chk2Title: "Sampling Hose Lag Compensation (T90)",
+                chk2Desc: "Shipboard SMS procedures must account for sample transit time through extension hoses (typically 1–2 seconds per meter of hose length) before taking steady readings.",
+                chk3Title: "Enclosed Space Register & Permit to Work (PTW)",
+                chk3Desc: "The vessel's inventory of enclosed spaces must remain updated, and each entry Permit to Work is valid for a maximum of 8 hours or until mechanical ventilation stops.",
+                indoHeading: "Implementation Readiness & Challenges in Indonesia",
+                indoSubheading: "Assessment of Indonesia's maritime jurisdiction under the Directorate General of Sea Transportation (Ditjen Hubla), covering domestic fleet gaps, archipelagic calibration logistics, and tri-pillar protection.",
+                indoRegTitle: "Ditjen Hubla National Regulatory Framework",
+                indoRegBody1: "Indonesia enforces SOLAS for Indonesian-flagged international vessels and applies the <strong>Non-Convention Vessel Standard (NCVS)</strong> (KM 65/2009 & PM 39/2016 technical chapters II & V) to domestic non-convention fleets.",
+                indoRegBody2: "National maritime statutes and the <em>Dangerous Goods Handling SOP (KP-1011/DJPL)</em> mandate enclosed space entry permits and toxic gas testing prior to tank or cargo hold access.",
+                indoRegStatus: "Readiness Status: Legally aligned for international vessels; requires enforcement & calibration supply chain strengthening for domestic fleets.",
+                chal1Tag: "Fleet Gap",
+                chal1Title: "International vs. Domestic Fleet Disparity",
+                chal1Body: "Ocean-going Indonesian vessels maintain high compliance under Tokyo MOU scrutiny, whereas smaller domestic coasters and traditional fleets face budget barriers upgrading legacy 4-gas units to 5-gas NDIR.",
+                chal2Tag: "Logistics Barrier",
+                chal2Title: "Archipelagic Calibration Gas Supply Chain",
+                chal2Body: "Pressurized calibration gas cylinders (classified as Dangerous Goods) face transport bottlenecks to remote outer-island ports beyond major hubs like Tanjung Priok, Surabaya, and Batam.",
+                chal3Tag: "Cognitive Culture",
+                chal3Title: "Safety Culture & Fresh-Air Zeroing Errors",
+                chal3Body: "Fatalities often stem from crew performing fresh-air zeroing inside contaminated spaces or skipping pre-entry bump tests due to cargo turnaround time pressure.",
+                triTitle: "Tri-Pillar Protection Impact of Regulatory Enforcement",
+                tri1Tag: "Pillar 1 • Personnel Protection",
+                tri1Title: "Preventing Silent Asphyxiation & Chain Fatalities",
+                tri1Body: "Carbon Dioxide is odorless and incapacitates breathing within seconds. Continuous personal monitoring provides instant alarm warnings before lethal thresholds occur, stopping unequipped rescue attempts.",
+                tri2Tag: "Pillar 2 • Corporate Asset Protection",
+                tri2Title: "Preventing Hatch Explosions & PSC Detentions",
+                tri2Body: "NDIR sensors accurately detect Methane and Hydrogen buildup inside inerted holds, preventing structural explosions during hatch opening and avoiding PSC detention losses averaging USD $35,000 per day.",
+                tri3Tag: "Pillar 3 • Marine Environment Protection",
+                tri3Title: "Mitigating Bunker Oil Spills & Cargo Pollution",
+                tri3Body: "Eliminating engine room fires, fuel tank ignitions, and hazardous bulk cargo explosions directly prevents bunker oil leaks and toxic cargo spills into sensitive Indonesian waters.",
+                simHeading: "Sweet Spot Strategy & 5-Year Fleet TCO Simulator",
+                simSubheading: "A balanced procurement strategy ensuring absolute crew safety and PSC audit readiness while controlling shipping company capital and operating expenses.",
+                sweet1Title: "1. Phased Add-On Deployment",
+                sweet1Body: "Retain calibrated legacy 4-gas detectors for non-organic spaces while equipping organic bulk vessels with dedicated optical CO₂ units in phases matched to cargo risk profiles.",
+                sweet2Title: "2. Focus on Total Cost of Ownership (TCO)",
+                sweet2Body: "Avoid low upfront price traps with catalytic sensors requiring replacement every 12–18 months. NDIR optical sensors deliver >5-year lifespans with zero periodic sensor replacement.",
+                sweet3Title: "3. Automated Testing & PSC Audit Logs",
+                sweet3Body: "The highest recurring opex aboard ships comes from manual calibration cylinder gas waste. Automated docking stations cut gas consumption by up to 70% while generating PDF audit certificates.",
+                calcControlTitle: "Fleet Simulation Parameters",
+                calcVesselLabel: "Number of Vessels in Fleet",
+                calcSetsLabel: "Equipment Sets per Vessel (MSC.581(110))",
+                calcSet2Title: "2 Standard Sets",
+                calcSet2Desc: "All general vessels",
+                calcSet4Title: "4 Sets (2 + 2 Extra)",
+                calcSet4Desc: "Organic bulk / tankers",
+                calcCalLabel: "Daily Bump Test & Calibration Method",
+                calcCalAutoDesc: "Automated 8–15s (-70% gas)",
+                calcCalManTitle: "Manual Regulator",
+                calcCalManDesc: "Conventional manual flow",
+                calcResultTitle: "5-Year Cumulative Cost Projection (USD)",
+                barLegacyLabel: "Conventional Path (Catalytic Bead 4-Gas + CO₂ Add-on + Periodic Sensor Replacement)",
+                barDraegerLabel: "Integrated Dräger X-am Dual IR NDIR + Gas Management Solution",
+                kpiSavingsLabel: "Net 5-Year Cost Savings",
+                kpiSensorLabel: "Sensor Replacement Savings",
+                kpiSensorSub: ">5-yr IR life vs. Catalytic Bead",
+                kpiDetentionLabel: "PSC Detention Risk Avoidance",
+                kpiDetentionSub: "Daily off-hire loss benchmark",
+                draegerTitle: "Dräger Technology Solutions & Indonesian Ecosystem Support",
+                draegerIntro: "As a specialist maritime safety manufacturer, Dräger engineers hardware and automated calibration systems engineered specifically for MSC.581(110) and ISO 19891-1:2017 compliance.",
+                draegerProd1: "Multi-gas detectors (up to 7 gases simultaneously) featuring <strong>Dual IR Ex/CO₂ (NDIR)</strong> sensors immune to catalytic poisoning, operational in 0% oxygen, paired with an external pump reaching up to <strong>45 meters</strong> for safe pre-entry clearance measurement.",
+                draegerProd2: "Automated test station completing <em>bump tests</em> and calibration within 8–15 seconds with minimal gas consumption, storing PDF calibration audit logs for immediate Port State Control verification.",
+                localBadge: "National After-Sales Infrastructure",
+                localTitle: "Dräger Local Service Team & Sales Channel Partner Network Support",
+                localBody1: "To overcome archipelagic calibration supply chain challenges across Indonesia, fleet operational readiness is backed by the <strong>local Dräger Indonesia service team alongside the authorized Dräger Sales Channel Partner network</strong>.",
+                localBody2: "This integrated support structure ensures factory-standard laboratory calibration, NDIR sensor diagnostics, certified calibration gas supply, and genuine spare parts availability across Indonesian operational ports.",
+                footerTitle: "Maritime Law Enforcement & Enclosed Space Safety Research",
+                footerDisclaimer: "Legal Notice: This interactive infographic is compiled as a regulatory and technical maritime research analysis. Always obtain written confirmation from your Flag State Administration, Classification Society, and vessel Safety Management System (SMS) prior to finalizing fleet procurement specifications.",
+                footerSourcesHeading: "Primary Regulatory & Technical Citations:"
+            }
+        };
+
+        const milestoneData = [
+            {
+                date: { id: "21 November 2014", en: "21 November 2014" },
+                title: { id: "Adopsi Resolusi IMO MSC.380(94)", en: "Adoption of IMO Resolution MSC.380(94)" },
+                desc: {
+                    id: "Komite Keselamatan Maritim (MSC) mengadopsi amendemen SOLAS Bab XI-1 Regulasi 7 guna menutup celah hukum dari MSC.350(92), yang sebelumnya mewajibkan latihan penyelamatan ruang tertutup namun belum mewajibkan ketersediaan alat uji atmosfer di atas kapal.",
+                    en: "The Maritime Safety Committee (MSC) adopted amendments to SOLAS Chapter XI-1 Regulation 7 to close the legislative gap left by MSC.350(92), which mandated enclosed space rescue drills without requiring shipboard atmosphere testing instruments."
+                },
+                instrument: "IMO Resolution MSC.380(94)",
+                impact: {
+                    id: "Menetapkan fondasi hukum internasional bagi wajib bawa detektor 4-gas portabel.",
+                    en: "Established the international legal foundation for mandatory carriage of portable 4-gas detectors."
+                }
+            },
+            {
+                date: { id: "1 Januari 2015", en: "1 January 2015" },
+                title: { id: "Pemberlakuan Latihan Penyelamatan SOLAS III/19.3.6", en: "Entry into Force of SOLAS III/19.3.6 Rescue Drills" },
+                desc: {
+                    id: "Setiap awak kapal dengan tanggung jawab masuk atau penyelamatan ruang tertutup wajib berpartisipasi dalam latihan (drill) sekurang-kurangnya setiap 2 bulan sekali, mencakup pemeriksaan dan penggunaan instrumen pengujian atmosfer.",
+                    en: "Crew members with enclosed space entry or rescue duties must participate in drills at least once every 2 months, explicitly covering the checking and operation of atmosphere testing instruments."
+                },
+                instrument: "SOLAS Chapter III, Regulation 19.3.6.2.3",
+                impact: {
+                    id: "Mengikat kompetensi operasional awak kapal dalam mengoperasikan detektor gas secara berkala.",
+                    en: "Legally bound crew operational proficiency in handling and checking gas detectors every two months."
+                }
+            },
+            {
+                date: { id: "1 Juli 2016", en: "1 July 2016" },
+                title: { id: "Berlakunya Mandat Wajib SOLAS XI-1/7", en: "SOLAS XI-1/7 Mandatory Carriage Enters into Force" },
+                desc: {
+                    id: "Seluruh kapal pelayaran internasional ≥500 GT dan seluruh kapal penumpang wajib membawa instrumen pengujian atmosfer portabel yang mampu mengukur minimum Oksigen (O₂), gas mudah terbakar (% LEL), Hidrogen Sulfida (H₂S), dan Karbon Monoksida (CO).",
+                    en: "All international convention ships ≥500 GT and all passenger ships are legally required to carry portable atmosphere testing instruments measuring at minimum Oxygen (O₂), flammable gases/vapors (% LEL), Hydrogen Sulfide (H₂S), and Carbon Monoxide (CO)."
+                },
+                instrument: "SOLAS Chapter XI-1, Regulation 7",
+                impact: {
+                    id: "Menjadikan detektor 4-gas dan sarana kalibrasi sebagai syarat wajib sertifikat keselamatan kapal.",
+                    en: "Made 4-gas detectors and calibration means a mandatory condition for statutory safety certificates."
+                }
+            },
+            {
+                date: { id: "28 November 2016", en: "28 November 2016" },
+                title: { id: "Interpretasi Terpadu IMO MSC.1/Circ.1561", en: "IMO Unified Interpretation MSC.1/Circ.1561" },
+                desc: {
+                    id: "IMO menerbitkan klarifikasi hukum bahwa uji fungsi harian (bump test) sebelum masuk ruang tertutup tidak menggantikan kalibrasi berkala sesuai instruksi pabrikan, serta menetapkan bahwa detektor tidak harus berjenis personal untuk setiap individu selama terpasang saat kerja.",
+                    en: "IMO issued a formal legal clarification confirming that pre-entry daily functional checks (bump tests) do not replace periodic calibration per manufacturer instructions, while clarifying personal monitoring vs. pre-entry testing."
+                },
+                instrument: "IMO Circular MSC.1/Circ.1561",
+                impact: {
+                    id: "Menjadi acuan utama inspektur PSC dalam mengaudit log kalibrasi vs. log bump test.",
+                    en: "Became the primary reference for PSC inspectors auditing calibration logs vs. bump test records."
+                }
+            },
+            {
+                date: { id: "2017 – 2024", en: "2017 – 2024" },
+                title: { id: "Kampanye Inspeksi Terkonsentrasi (CIC) PSC Regional", en: "Regional PSC Concentrated Inspection Campaigns (CIC)" },
+                desc: {
+                    id: "Tokyo MOU, Paris MOU, dan Black Sea MOU melancarkan gelombang inspeksi ketat atas keselamatan ruang tertutup. Ribuan defisiensi dan penahanan kapal dicatat akibat tabung gas kalibrasi kedaluwarsa, ketidakmampuan kru melakukan uji pompa, serta kecelakaan fatal CO₂ pada kapal curah organik.",
+                    en: "Tokyo MOU, Paris MOU, and Black Sea MOU executed intensive inspection campaigns on enclosed space safety, recording widespread detentions for expired calibration cylinders, crew unfamiliarity with sampling pumps, and CO₂ fatalities on organic bulk carriers."
+                },
+                instrument: "Tokyo MOU & Paris MOU CIC Reports",
+                impact: {
+                    id: "Mendorong revisi menyeluruh pedoman ruang tertutup IMO karena tingginya korban jiwa akibat CO₂.",
+                    en: "Drove the comprehensive overhaul of IMO enclosed space guidelines due to persistent CO₂ fatalities."
+                }
+            },
+            {
+                date: { id: "27 Juni 2025", en: "27 June 2025" },
+                title: { id: "Adopsi Resolusi IMO MSC.581(110)", en: "Adoption of IMO Resolution MSC.581(110)" },
+                desc: {
+                    id: "MSC ke-110 mengadopsi revisi pedoman masuk ruang tertutup yang menggantikan Res. A.1050(27). Resolusi ini mengangkat deteksi Karbon Dioksida (CO₂ <0,5% vol / 5.000 ppm), menetapkan ambang O₂ murni 20,9%, serta merekomendasikan minimum 2 set detektor untuk semua kapal ditambah 2 set ekstra untuk kapal muatan berisiko uap berbahaya.",
+                    en: "MSC 110 adopted revised enclosed space recommendations superseding Res. A.1050(27). It elevates Carbon Dioxide evaluation (CO₂ <0.5% vol / 5,000 ppm), sets an exact 20.9% O₂ entry baseline, and recommends at least 2 detector sets for all ships plus 2 extra sets for hazardous-vapor cargo ships."
+                },
+                instrument: "IMO Resolution MSC.581(110)",
+                impact: {
+                    id: "Menetapkan standar teknis 5-gas (dengan CO₂) dan kebutuhan peralatan ganda bagi armada modern.",
+                    en: "Established the 5-gas (with CO₂) technical benchmark and multi-set allocation for modern fleets."
+                }
+            },
+            {
+                date: { id: "Akhir 2025 – 2026+", en: "Late 2025 – 2026+" },
+                title: { id: "Penegakan Lintas Regulasi ISM Code & Audit PSC", en: "Cross-Enforcement via ISM Code & PSC Campaigns" },
+                desc: {
+                    id: "Badan klasifikasi (IACS), administrasi bendera, dan otoritas PSC (termasuk kampanye inspeksi khusus China MSA) mulai memverifikasi integrasi MSC.581(110) ke dalam Safety Management System (SMS) kapal, khususnya pada kapal curah muatan organik IMSBC dan kapal tanker.",
+                    en: "Classification societies (IACS), Flag Administrations, and PSC authorities (including China MSA special inspection campaigns) verify integration of MSC.581(110) into shipboard SMS procedures, especially for IMSBC organic bulkers and tankers."
+                },
+                instrument: "ISM Code Sec. 1.2.3 & Flag/Class Circulars",
+                impact: {
+                    id: "Wajib pemutakhiran SMS, Enclosed Space Register, dan ketersediaan sensor NDIR CO₂ pada kapal berisiko.",
+                    en: "Mandates SMS updates, Enclosed Space Register revisions, and NDIR CO₂ sensing on risk-exposed vessels."
+                }
+            }
+        ];
+
+        const cargoDatabase = [
+            {
+                id: "coal",
+                group: "IMSBC Group A & B",
+                title: { id: "Batu Bara (Coal)", en: "Coal (IMSBC Group A & B)" },
+                hazardBadge: { id: "Penipisan O₂ + Metana (CH₄) + CO / CO₂", en: "O₂ Depletion + Methane (CH₄) + CO / CO₂" },
+                mechanism: {
+                    id: "Oksidasi mandiri batu bara di palka tertutup menyerap Oksigen secara agresif sambil melepaskan gas Metana eksplosif, Karbon Monoksida (CO), dan Karbon Dioksida (CO₂) pekat.",
+                    en: "Self-oxidation of coal in sealed holds rapidly consumes Oxygen while emitting explosive Methane (CH₄), toxic Carbon Monoxide (CO), and dense Carbon Dioxide (CO₂)."
+                },
+                sensors: {
+                    id: "Sensor Wajib: O₂, LEL (NDIR), CO, dan CO₂ (NDIR)",
+                    en: "Required Sensors: O₂, LEL (NDIR), CO, and CO₂ (NDIR)"
+                }
+            },
+            {
+                id: "wood",
+                group: "IMSBC Group B (MHB)",
+                title: { id: "Pelet & Serpihan Kayu (Wood Pellets)", en: "Wood Pellets & Woodchips" },
+                hazardBadge: { id: "Asfiksia Ekstrem CO₂ & Defisiensi O₂", en: "Extreme CO₂ Asphyxiation & O₂ Deficiency" },
+                mechanism: {
+                    id: "Degradasi biologis dan kimia kayu menguras Oksigen hingga mendekati 0% dalam 24–48 jam serta menghasilkan kantong CO₂ tidak berbau yang menjadi penyebab utama kematian berantai pelaut.",
+                    en: "Biological and chemical wood degradation depletes Oxygen toward 0% within 24–48 hours while generating odorless CO₂ pockets—the leading cause of chain-reaction seafarer fatalities."
+                },
+                sensors: {
+                    id: "Sensor Wajib: O₂, CO₂ (NDIR Presisi Tinggi), dan CO",
+                    en: "Required Sensors: O₂, High-Precision NDIR CO₂, and CO"
+                }
+            },
+            {
+                id: "dri",
+                group: "IMSBC Group B (MHB)",
+                title: { id: "Besi Spons (DRI / HBI)", en: "Direct Reduced Iron (DRI / HBI)" },
+                hazardBadge: { id: "Gas Hidrogen (H₂) Eksplosif & Penipisan O₂", en: "Explosive Hydrogen (H₂) & O₂ Depletion" },
+                mechanism: {
+                    id: "Kontak besi berpori dengan kelembapan atau udara memicu reaksi eksotermik yang menguras Oksigen dan membebaskan gas Hidrogen (H₂) dengan rentang ledak sangat lebar (4%–75% vol).",
+                    en: "Contact between porous iron and moisture or air triggers exothermic oxidation that strips Oxygen and liberates Hydrogen gas (H₂) with an extremely wide explosive range (4%–75% vol)."
+                },
+                sensors: {
+                    id: "Sensor Wajib: O₂, LEL (Terkalibrasi Hidrogen / NDIR), dan CO₂",
+                    en: "Required Sensors: O₂, LEL (Hydrogen-Calibrated / NDIR), and CO₂"
+                }
+            },
+            {
+                id: "seed",
+                group: "IMSBC Group B / C",
+                title: { id: "Bungkil Biji & Hasil Pertanian (Seed Cake)", en: "Seed Cake & Agricultural Bulk" },
+                hazardBadge: { id: "Pemanasan Mandiri + CO₂ + H₂S", en: "Self-Heating + CO₂ + H₂S" },
+                mechanism: {
+                    id: "Fermentasi dan oksidasi residu minyak nabati pada bungkil kopra, kedelai, atau sawit menguras Oksigen serta mengakumulasi CO₂ dan gas beracun di dasar ruang muat.",
+                    en: "Fermentation and vegetable oil oxidation in copra, soybean, or palm kernel meal depletes Oxygen while accumulating heavy CO₂ and toxic vapors at the bottom of the hold."
+                },
+                sensors: {
+                    id: "Sensor Wajib: O₂, CO₂ (NDIR), LEL, dan H₂S",
+                    en: "Required Sensors: O₂, CO₂ (NDIR), LEL, and H₂S"
+                }
+            }
+        ];
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            try {
+                localStorage.setItem('maritime_infographic_lang', lang);
+            } catch (e) {
+                // Ignore storage restriction in sandboxed environments
+            }
+
+            document.documentElement.lang = lang;
+
+            const tabId = document.getElementById('lang-tab-id');
+            const tabEn = document.getElementById('lang-tab-en');
+
+            if (lang === 'id') {
+                tabId.setAttribute('aria-selected', 'true');
+                tabId.tabIndex = 0;
+                tabId.className = 'min-w-[44px] min-h-[44px] px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-bold transition-colors bg-rescue text-white flex items-center justify-center';
+
+                tabEn.setAttribute('aria-selected', 'false');
+                tabEn.tabIndex = -1;
+                tabEn.className = 'min-w-[44px] min-h-[44px] px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-bold transition-colors text-slateMuted hover:text-ink flex items-center justify-center';
+            } else {
+                tabEn.setAttribute('aria-selected', 'true');
+                tabEn.tabIndex = 0;
+                tabEn.className = 'min-w-[44px] min-h-[44px] px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-bold transition-colors bg-rescue text-white flex items-center justify-center';
+
+                tabId.setAttribute('aria-selected', 'false');
+                tabId.tabIndex = -1;
+                tabId.className = 'min-w-[44px] min-h-[44px] px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-bold transition-colors text-slateMuted hover:text-ink flex items-center justify-center';
+            }
+
+            // Translate all static & rich-HTML data-i18n elements
+            const dict = translations[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            // Translate SVG text nodes
+            const svgMap = {
+                'svg-deck-label': 'svgDeck',
+                'svg-ptw-label': 'svgPtw',
+                'svg-top-title': 'svgTopTitle',
+                'svg-top-sub': 'svgTopSub',
+                'svg-mid-title': 'svgMidTitle',
+                'svg-mid-sub': 'svgMidSub',
+                'svg-bot-title': 'svgBotTitle',
+                'svg-bot-sub': 'svgBotSub',
+                'svg-footer-note': 'svgFooterNote',
+                'svg-pel-head': 'svgPelHead',
+                'svg-pel-sub': 'svgPelSub',
+                'svg-pel-req': 'svgPelReq',
+                'svg-pel-no-co2': 'svgPelNoCo2',
+                'svg-pel-fail1': 'svgPelFail1',
+                'svg-pel-fail2': 'svgPelFail2',
+                'svg-pel-fail3': 'svgPelFail3',
+                'svg-ndir-head': 'svgNdirHead',
+                'svg-ndir-sub': 'svgNdirSub',
+                'svg-ndir-zero': 'svgNdirZero',
+                'svg-ndir-ok1': 'svgNdirOk1',
+                'svg-ndir-ok2': 'svgNdirOk2',
+                'svg-ndir-ok3': 'svgNdirOk3'
+            };
+
+            Object.entries(svgMap).forEach(([id, key]) => {
+                const node = document.getElementById(id);
+                if (node && dict[key]) {
+                    node.textContent = dict[key];
+                }
+            });
+
+            // Re-render dynamic interactive components in active language
+            selectMilestone(currentMilestoneIdx);
+            renderCargoCards();
+            updateTcoSimulator();
+        }
+
+        function handleLangKeydown(event, lang) {
+            if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+                event.preventDefault();
+                const nextLang = lang === 'id' ? 'en' : 'id';
+                setLanguage(nextLang);
+                document.getElementById('lang-tab-' + nextLang).focus();
+            }
+        }
+
+        function selectMilestone(idx) {
+            currentMilestoneIdx = idx;
+            const item = milestoneData[idx];
+
+            document.querySelectorAll('.ms-btn').forEach((btn, i) => {
+                const isSelected = i === idx;
+                btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+                btn.className = isSelected
+                    ? 'ms-btn bg-rescue text-white p-3.5 text-left font-bold text-xs sm:text-sm transition-colors'
+                    : 'ms-btn bg-surface text-ink hover:bg-surfaceDeep p-3.5 text-left font-bold text-xs sm:text-sm transition-colors';
+            });
+
+            document.getElementById('ms-date-label').textContent = item.date[currentLang];
+            document.getElementById('ms-title').textContent = item.title[currentLang];
+            document.getElementById('ms-desc').textContent = item.desc[currentLang];
+            document.getElementById('ms-instrument').textContent = item.instrument;
+            document.getElementById('ms-impact').textContent = item.impact[currentLang];
+        }
+
+        function filterCargo(filterKey) {
+            currentCargoFilter = filterKey;
+            const keys = ['all', 'coal', 'wood', 'dri', 'seed'];
+            keys.forEach(k => {
+                const btn = document.getElementById('cargo-btn-' + k);
+                const active = k === filterKey;
+                btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+                btn.className = active
+                    ? 'cargo-filter-btn bg-ink text-white px-4 py-2.5 text-xs sm:text-sm font-bold transition-colors'
+                    : 'cargo-filter-btn bg-ground text-ink hover:bg-surfaceDeep px-4 py-2.5 text-xs sm:text-sm font-bold transition-colors';
+            });
+            renderCargoCards();
+        }
+
+        function renderCargoCards() {
+            const container = document.getElementById('cargo-cards-grid');
+            const filtered = currentCargoFilter === 'all'
+                ? cargoDatabase
+                : cargoDatabase.filter(c => c.id === currentCargoFilter);
+
+            container.innerHTML = filtered.map(c => `
+                <article class="bg-ground p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold text-slateMuted">${c.group}</span>
+                            <span class="bg-rescue text-white text-xs font-bold px-2.5 py-1">${c.hazardBadge[currentLang]}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-ink mb-2.5">${c.title[currentLang]}</h3>
+                        <p class="text-sm text-slateMuted leading-relaxed mb-4">${c.mechanism[currentLang]}</p>
+                    </div>
+                    <div class="bg-surface p-3.5 text-xs sm:text-sm font-bold text-ink">
+                        ${c.sensors[currentLang]}
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function setVesselConfig(sets) {
+            vesselSetsPerShip = sets;
+            const btn2 = document.getElementById('set-opt-2');
+            const btn4 = document.getElementById('set-opt-4');
+
+            if (sets === 2) {
+                btn2.className = 'bg-ink text-white p-3 text-left text-xs font-bold transition-colors';
+                btn4.className = 'bg-surface text-ink hover:bg-surfaceDeep p-3 text-left text-xs font-bold transition-colors';
+            } else {
+                btn4.className = 'bg-ink text-white p-3 text-left text-xs font-bold transition-colors';
+                btn2.className = 'bg-surface text-ink hover:bg-surfaceDeep p-3 text-left text-xs font-bold transition-colors';
+            }
+            updateTcoSimulator();
+        }
+
+        function setCalMode(mode) {
+            calMode = mode;
+            const btnXdock = document.getElementById('cal-opt-xdock');
+            const btnMan = document.getElementById('cal-opt-manual');
+
+            if (mode === 'xdock') {
+                btnXdock.className = 'bg-rescue text-white p-3 text-left text-xs font-bold transition-colors';
+                btnMan.className = 'bg-surface text-ink hover:bg-surfaceDeep p-3 text-left text-xs font-bold transition-colors';
+            } else {
+                btnMan.className = 'bg-rescue text-white p-3 text-left text-xs font-bold transition-colors';
+                btnXdock.className = 'bg-surface text-ink hover:bg-surfaceDeep p-3 text-left text-xs font-bold transition-colors';
+            }
+            updateTcoSimulator();
+        }
+
+        function formatUSD(amount) {
+            return '$' + Math.round(amount).toLocaleString('en-US');
+        }
+
+        function updateTcoSimulator() {
+            const vessels = parseInt(document.getElementById('vessel-slider').value, 10);
+            const totalUnits = vessels * vesselSetsPerShip;
+
+            // 5-Year Per-Unit Cost Model (USD):
+            // Legacy Path: $1,250 4-gas Catalytic Bead + $650 separate CO2 unit + $1,200 5-yr sensor replacements (3x cycles) + $1,100 manual cal gas = $4,200/unit
+            const legacyPerUnit = 4200;
+            const legacyTotal = totalUnits * legacyPerUnit;
+
+            // Dräger NDIR Solution: $2,150 X-am Dual IR NDIR unit + $0 sensor replacement (>5 yr IR life) + gas opex ($325/unit with X-dock vs $950/unit manual) + X-dock station amortized ($1,800 per vessel)
+            const gasOpexPerUnit = calMode === 'xdock' ? 325 : 950;
+            const stationCapex = calMode === 'xdock' ? (vessels * 1650) : 0;
+            const draegerTotal = (totalUnits * (2150 + gasOpexPerUnit)) + stationCapex;
+
+            const sensorSavings = totalUnits * 1200;
+            const netSavings = Math.max(0, legacyTotal - draegerTotal);
+            const savingsPct = legacyTotal > 0 ? Math.round((netSavings / legacyTotal) * 100) : 0;
+
+            const draegerBarPct = Math.min(100, Math.max(20, Math.round((draegerTotal / legacyTotal) * 100)));
+
+            // Update labels according to active language
+            document.getElementById('vessel-count-display').textContent = currentLang === 'id'
+                ? `${vessels} Kapal`
+                : `${vessels} ${vessels === 1 ? 'Vessel' : 'Vessels'}`;
+
+            document.getElementById('total-units-badge').textContent = currentLang === 'id'
+                ? `Total ${totalUnits} Unit Detektor`
+                : `Total ${totalUnits} Detector Units`;
+
+            document.getElementById('legacy-cost-val').textContent = formatUSD(legacyTotal);
+            document.getElementById('draeger-cost-val').textContent = formatUSD(draegerTotal);
+            document.getElementById('draeger-bar-fill').style.width = draegerBarPct + '%';
+
+            document.getElementById('net-savings-val').textContent = formatUSD(netSavings);
+            document.getElementById('savings-pct-val').textContent = currentLang === 'id'
+                ? `${savingsPct}% lebih efisien dalam 5 tahun`
+                : `${savingsPct}% more efficient over 5 years`;
+
+            document.getElementById('sensor-savings-val').textContent = formatUSD(sensorSavings);
+        }
+
+        // Initialize on load with saved language preference if available
+        (function init() {
+            let savedLang = 'id';
+            try {
+                const stored = localStorage.getItem('maritime_infographic_lang');
+                if (stored === 'en' || stored === 'id') {
+                    savedLang = stored;
+                }
+            } catch (e) {
+                // Default to 'id'
+            }
+            setLanguage(savedLang);
+        })();
+    </script>
+</body>
+</html>
